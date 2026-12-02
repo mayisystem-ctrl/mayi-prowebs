@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עמוד אודות עם שם אמיתי ו-Person Schema - מה E-E-A-T של גוגל דורש בפועל | May I</title>
+<meta name="description" content="עמוד אודות בלי שם אמיתי ובלי Person Schema פוגע גם ב-E-E-A-T של גוגל וגם בסיכוי שמנוע AI יצטט אתכם. מה באמת צריך להכיל עמוד אודות עסקי, ואיך בונים את ה-Schema נכון.">
+<link rel="canonical" href="https://mayi.dev/prowebs/blog/author-schema-eeat-ai-trust">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/author-schema-eeat-ai-trust">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/author-schema-eeat-ai-trust">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/author-schema-eeat-ai-trust">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "עמוד אודות עם שם אמיתי ו-Person Schema - מה E-E-A-T של גוגל דורש בפועל, ולמה זה משפיע גם על ציטוט ב-AI",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/blog/author-schema-eeat-ai-trust"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "מה ההבדל בין E-A-T ל-E-E-A-T?",
+      "acceptedAnswer": { "@type": "Answer", "text": "ב-15.12.2022 גוגל הוסיפה E שנייה לקיצור ההיסטורי E-A-T (Expertise, Authoritativeness, Trustworthiness), והוא הפך ל-E-E-A-T - עם E נוספת ל-Experience (ניסיון). המשמעות: מעריכי האיכות האנושיים של גוגל בוחנים גם אם למי שכתב את התוכן יש ניסיון ממשי מהשטח בנושא, ולא רק הכשרה פורמלית. ההנחיות משמשות את המעריכים ואינן גורם דירוג ישיר, אבל הן מעצבות את האופן שבו גוגל מכוונת ובודקת את מערכות הדירוג שלה." }
+    },
+    {
+      "@type": "Question",
+      "name": "האם הוספת Person Schema מבטיחה יותר ציטוטים מ-ChatGPT?",
+      "acceptedAnswer": { "@type": "Answer", "text": "לא. אין על זה מחקר מבוקר, ומחקר שבדק קשר בין כיסוי Schema לציטוטי AI לא מצא מתאם עקבי. מה שכן קיים הוא תיק מקרה (case study) בודד של סוכנות שדיווחה על עלייה בציטוטים אחרי הוספת בייליינים ל-123 עמודים - נתון שמעניין אבל לא מהווה הוכחה גורפת. היתרון של Person Schema הוא שהוא עקבי עם מה שגוגל כבר מצהירה שהמעריכים שלה מחפשים, והוא עולה מעט זמן להטמיע." }
+    },
+    {
+      "@type": "Question",
+      "name": "מה חייב להיות בעמוד אודות של עסק קטן?",
+      "acceptedAnswer": { "@type": "Answer", "text": "שם מלא ואמיתי של מי שכותב או אחראי על התוכן, תפקיד מדויק (לא 'צוות המומחים'), תמונה אמיתית ולא מהבנק תמונות, ודרך ממשית ליצור קשר - לא רק טופס. כל אלה צריכים להופיע גם כטקסט גלוי לקורא וגם כ-Schema מבני שמנועי חיפוש וכלי AI יכולים לפענח." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← כל המאמרים</a>
+    <div class="article__meta">GEO/AEO <span>· 2.12.2026 · May I</span></div>
+    <h1>עמוד אודות עם שם אמיתי ו-Person Schema - מה E-E-A-T של גוגל דורש בפועל, ולמה זה משפיע גם על ציטוט ב-AI</h1>
+    <p class="lead">התשובה הקצרה: עמוד "אודות" בלי שם אמיתי, בלי Person Schema ובלי דרך לאמת מי כתב את התוכן פוגע בשני דברים בבת אחת - בציון ה-E-E-A-T שמעריכי האיכות של גוגל נותנים לאתר, ובסיכוי שמנוע AI כמו ChatGPT או Perplexity יזהה מי עומד מאחורי התשובה ויצטט אתכם. מחקר שעקב אחרי ציטוטי ChatGPT מצא ש-<span class="hl">44.2% מהציטוטים מגיעים מה-30% הראשונים של המסמך</span> (מקור: <a href="https://searchengineland.com/chatgpt-citations-content-study-469483" target="_blank" rel="noopener">searchengineland.com</a>) - ומחבר לא מזוהה כבר בפתיחת העמוד הוא בדיוק סוג המידע שחסר שם, ולא יימצא בהמשך.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>למה גוגל בכלל הוסיפה E שנייה ל-E-A-T</h2>
+    <p>ב-15.12.2022 גוגל עדכנה רשמית את הנחיות מעריכי האיכות שלה (Search Quality Rater Guidelines) והוסיפה E שנייה לקיצור ההיסטורי E-A-T - Experience, ניסיון. הקיצור המלא הפך ל-E-E-A-T: Experience, Expertise, Authoritativeness, Trustworthiness. הרעיון: מעריכי איכות אנושיים נדרשים לבדוק לא רק אם לכותב יש הכשרה פורמלית בנושא, אלא גם אם יש לו ניסיון ממשי ומהשטח איתו. גוגל מציינת בעצמה שההנחיות משמשות את המעריכים כדי להעריך את ביצועי מערכות הדירוג שלה, ואינן גורם דירוג ישיר - אבל הן מעצבות את מה שגוגל בודקת ומכוונת כשהיא בונה את האלגוריתמים (מקור: <a href="https://developers.google.com/search/blog/2022/12/google-raters-guidelines-e-e-a-t" target="_blank" rel="noopener">developers.google.com</a>).</p>
+
+    <h2>מה זה אומר בפועל לעמוד "אודות" של עסק קטן</h2>
+    <p>עמוד אודות שמכיל רק טקסט שיווקי כללי ("אנחנו צוות של מומחים עם שנים של ניסיון") לא נותן לאף אחד - לא לקורא אדם, לא לגוגל ולא למנוע AI - שום דרך לאמת את הטענה. מה שכן עוזר:</p>
+    <ul>
+      <li><span class="hl">שם אמיתי, תפקיד מדויק ודרך ממשית ליצור קשר</span> - לא רק טופס ליד, אלא מייל או טלפון שמחוברים לאדם קונקרטי.</li>
+      <li>תמונה אמיתית של מי שעומד מאחורי העסק, לא תמונה מבנק תמונות.</li>
+      <li>פרטים שניתנים לאימות - שנות פעילות, עוסק מורשה/חברה רשומה, כתובת פיזית אם רלוונטי.</li>
+      <li>קישור לפרופילים חיצוניים (LinkedIn, רישום מקצועי) שמאששים את הזהות והניסיון, לא רק טוענים אותם.</li>
+    </ul>
+
+    <h2>Person Schema ו-Organization Schema - למה צריך את שניהם</h2>
+    <p>ברוב האתרים העסקיים מופיע רק Organization Schema - שם החברה, לוגו, כתובת, ולינקים לרשתות חברתיות של העסק. זה חשוב, אבל הוא מתאר את הארגון, לא את האדם שכתב מאמר ספציפי. כשיש כותב מזוהה, שווה להוסיף גם Person Schema נפרד - עם name, jobTitle ו-sameAs שמפנה לפרופיל האמיתי שלו - ולקשר אותו לתוכן באמצעות שדה ה-author במאמר, בעוד ה-publisher ממשיך להפנות לארגון. זה ההבדל בין "מישהו בחברה כתב את זה" לבין "האדם הזה, עם הניסיון הזה, כתב את זה" - בשפה שמנועים יכולים לפענח, לא רק קוראים אנושיים.</p>
+
+    <h2>מה הנתונים מראים - ובלי להגזים</h2>
+    <p>סוכנות Seer Interactive דיווחה בתיק מקרה פומבי שאחרי הוספת בייליינים אמיתיים (שם כותב מזוהה) ל-123 עמודי בלוג, נרשמה עלייה של 11.7 נקודות אחוז בקצב הסריקה של Googlebot, ועלייה של <span class="hl">109% בציטוטים שנמדדו דרך Bing Webmaster Tools</span> (מקור: <a href="https://www.seerinteractive.com/work/case-studies/author-bylines" target="_blank" rel="noopener">seerinteractive.com</a>). חשוב להיות מדויקים: זה תיק מקרה של סוכנות אחת, לא מחקר מבוקר ולא הוכחה שהתוצאה חזרה על עצמה בכל אתר. בצד השני, סקירה של Search Engine Land על הקשר בין Schema markup לציטוט ב-AI מצאה שאתרים עם כיסוי Schema מקיף לא הכו בעקביות אתרים עם Schema מינימלי או בלי Schema כלל (מקור: <a href="https://searchengineland.com/schema-matter-ai-search-449335" target="_blank" rel="noopener">searchengineland.com</a>). המסקנה המעשית: Person Schema לא מבטיח יותר ציטוטים, אבל הוא עולה מעט זמן להטמיע, ועומד בקנה אחד עם מה שגוגל כבר מצהירה שהמעריכים שלה בודקים.</p>
+
+    <h2>מה שבטוח לא עובד</h2>
+    <p>עמוד "הצוות שלנו" עם תמונות מבנק תמונות ובלי שמות, כותב בשם "Admin" או "העורך", טקסט אודות מועתק מילה במילה בין כמה עמודים באתר, ו-Schema עם שדה sameAs שמפנה לפרופיל שאף אחד לא מתחזק בפועל - כל אלה נראים כמו פתרון מהיר, אבל לא עוברים לא בדיקה אנושית ולא בדיקה אוטומטית. אם אי אפשר לאמת מי כתב את זה ולמה הוא רלוונטי לנושא, גם המעריך האנושי של גוגל וגם מנוע ה-AI יתייחסו לתוכן כאנונימי - בלי קשר לכמה Schema מוטמע בקוד.</p>
+
+    <div class="article-related">
+      <h2>מאמרים קשורים</h2>
+      <ul>
+      <li><a href="ai-citations-schema-vs-structure.html">מה באמת גורם למנועי AI לצטט אתר</a></li>
+      <li><a href="trust-signals-website-conversion.html">סימני אמון באתר עסקי</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>רוצים אתר שגם גוגל וגם AI יודעים למי להעניק אמון?</h2>
+      <p>אנחנו בונים אתרים עם מבנה Schema נכון, עמוד אודות אמיתי ותוכן שמנועי חיפוש ו-AI יכולים לאמת - לא רק להקליד.</p>
+      <a href="../#lead-form" class="btn btn--pink">
+        <span class="btn__txt">מתחילים מכאן</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="rtl" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">קפה ועוגייה לפני שנתחיל?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">אנחנו משתמשים בעוגיות כדי לשפר את החוויה, לזכור העדפות ולהבין מה עובד. בלי קטנוניות - רק כדי שהאתר יהיה טוב יותר.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">יאללה, מגיע לכם</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">רק קפה, תודה</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>

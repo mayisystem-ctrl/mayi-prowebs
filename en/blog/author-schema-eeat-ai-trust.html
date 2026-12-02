@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Real About Page With Named Authors and Person Schema - What Google's E-E-A-T Requires | May I</title>
+<meta name="description" content="An About page with no real name and no Person Schema hurts both your site's E-E-A-T signal with Google and your odds of being cited by an AI engine. What a business About page actually needs, and how to set up the schema correctly.">
+<link rel="canonical" href="https://mayi.dev/prowebs/en/blog/author-schema-eeat-ai-trust">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/author-schema-eeat-ai-trust">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/author-schema-eeat-ai-trust">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/author-schema-eeat-ai-trust">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "A Real About Page With Named Authors and Person Schema - What Google's E-E-A-T Actually Requires, and Why It Affects AI Citations Too",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs/en" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/en/blog/author-schema-eeat-ai-trust"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What's the difference between E-A-T and E-E-A-T?",
+      "acceptedAnswer": { "@type": "Answer", "text": "On December 15, 2022, Google added a second E to the long-standing E-A-T acronym (Expertise, Authoritativeness, Trustworthiness), turning it into E-E-A-T - with the extra E standing for Experience. In practice, Google's human quality raters now also check whether whoever wrote the content has genuine, first-hand experience with the topic, not just formal credentials. The guidelines are used by raters to evaluate Google's ranking systems rather than acting as a direct ranking factor, but they shape how Google tunes and tests those systems." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does adding Person Schema guarantee more ChatGPT citations?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. There's no controlled study proving that, and a review of the link between schema coverage and AI citations found no consistent correlation. What does exist is a single agency case study reporting a citation increase after adding bylines to 123 pages - an interesting data point, not sweeping proof. The advantage of Person Schema is that it lines up with what Google already says its quality raters look for, and it takes little time to add." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a small business About page actually need?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A real, full name for whoever writes or is responsible for the content, an exact role (not 'our team of experts'), a genuine photo rather than a stock image, and an actual way to make contact - not just a form. All of this needs to appear both as text a human reader sees and as structured schema that search engines and AI tools can parse." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← All Articles</a>
+    <div class="article__meta">GEO/AEO <span>· Dec 2, 2026 · May I</span></div>
+    <h1>A Real About Page With Named Authors and Person Schema - What Google's E-E-A-T Actually Requires, and Why It Affects AI Citations Too</h1>
+    <p class="lead">Short answer: an About page with no real name, no Person Schema, and no way to verify who wrote the content hurts two things at once - the E-E-A-T signal Google's quality raters give your site, and the odds that an AI engine like ChatGPT or Perplexity can identify who's behind an answer and cite you. A study tracking ChatGPT citations found <span class="hl">44.2% of citations come from the first 30% of a document</span> (source: <a href="https://searchengineland.com/chatgpt-citations-content-study-469483" target="_blank" rel="noopener">searchengineland.com</a>) - and an unidentified author right at the top of the page is exactly the kind of missing signal that won't turn up further down.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>Why Google added a second E to E-A-T in the first place</h2>
+    <p>On December 15, 2022, Google officially updated its Search Quality Rater Guidelines and added a second E to the long-standing E-A-T acronym - Experience. The full acronym became E-E-A-T: Experience, Expertise, Authoritativeness, Trustworthiness. The idea: human quality raters are now asked to check not just whether a writer has formal training in a topic, but whether they have genuine, first-hand experience with it. Google itself states the guidelines are used by raters to evaluate the performance of its ranking systems, and don't directly set rankings - but they shape what Google tests and tunes for when it builds those algorithms (source: <a href="https://developers.google.com/search/blog/2022/12/google-raters-guidelines-e-e-a-t" target="_blank" rel="noopener">developers.google.com</a>).</p>
+
+    <h2>What that actually means for a small business About page</h2>
+    <p>An About page filled with generic marketing copy ("we're a team of experts with years of experience") gives no one - not a human reader, not Google, not an AI engine - any way to verify the claim. What actually helps:</p>
+    <ul>
+      <li><span class="hl">A real name, an exact role, and an actual way to make contact</span> - not just a lead form, but an email or phone number tied to a real person.</li>
+      <li>A genuine photo of whoever is actually behind the business, not a stock image.</li>
+      <li>Verifiable details - years in business, a registered business entity, a physical address where relevant.</li>
+      <li>Links to external profiles (LinkedIn, a professional registry) that back up the identity and experience, instead of just asserting them.</li>
+    </ul>
+
+    <h2>Person Schema and Organization Schema - why you need both</h2>
+    <p>Most business websites only carry Organization schema - company name, logo, address, and links to the business's own social profiles. That matters, but it describes the organization, not the person who wrote a specific article. When there's a named writer, it's worth adding a separate Person schema too - with name, jobTitle, and a sameAs link to their real profile - and tying it to the content through the article's author field, while publisher continues to point at the organization. That's the difference between "someone at the company wrote this" and "this specific person, with this specific experience, wrote this" - in a language engines can parse, not just human readers.</p>
+
+    <h2>What the data actually shows - without overstating it</h2>
+    <p>Agency Seer Interactive published a public case study reporting that after adding real bylines (a named, identified author) to 123 blog pages, Googlebot crawl rate rose by 11.7 percentage points, and <span class="hl">citations tracked through Bing Webmaster Tools rose 109%</span> (source: <a href="https://www.seerinteractive.com/work/case-studies/author-bylines" target="_blank" rel="noopener">seerinteractive.com</a>). It's worth being precise here: that's a single agency's case study, not a controlled study, and not proof the result repeats on every site. On the other side, a Search Engine Land review of the link between schema markup and AI citation found that sites with comprehensive schema coverage didn't consistently outperform sites with minimal or no schema at all (source: <a href="https://searchengineland.com/schema-matter-ai-search-449335" target="_blank" rel="noopener">searchengineland.com</a>). The practical takeaway: Person schema doesn't guarantee more citations, but it takes little time to implement, and it lines up with what Google already says its raters are checking for.</p>
+
+    <h2>What definitely doesn't work</h2>
+    <p>A "Our Team" page with stock photos and no names, an author listed as "Admin" or "The Editor," About-page copy copied word-for-word across several pages on the same site, and schema with a sameAs field pointing to a profile nobody actually maintains - all of these look like a fast fix, but they don't hold up to either a human review or an automated one. If no one can verify who wrote something and why they're relevant to the topic, both Google's human raters and an AI engine will treat the content as anonymous - no matter how much schema is baked into the code.</p>
+
+    <div class="article-related">
+      <h2>Related Articles</h2>
+      <ul>
+      <li><a href="ai-citations-schema-vs-structure.html">What Actually Gets Your Site Cited by AI</a></li>
+      <li><a href="trust-signals-website-conversion.html">Trust Signals on a Business Website</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>Want a site Google and AI both know who to trust?</h2>
+      <p>We build websites with proper schema structure, a real About page, and content that search engines and AI can verify - not just index.</p>
+      <a href="/prowebs/en/#lead-form" class="btn btn--pink">
+        <span class="btn__txt">Get started</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="ltr" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">Coffee and a cookie before we start?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">We use cookies to improve your experience, remember preferences, and understand what's working. Nothing sneaky - just to make the site better.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">Sure, go for it</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">Just coffee, thanks</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>
