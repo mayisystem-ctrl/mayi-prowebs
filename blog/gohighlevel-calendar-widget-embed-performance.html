@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הטמעת לוח הזמנים של GoHighLevel באתר מותאם אישית - מחיר הביצועים של ווידג'ט iframe | May I</title>
+<meta name="description" content="הטמעת iframe של לוח הזמנים מ-GoHighLevel יכולה להכביד על האתר ולפגוע ב-Core Web Vitals. מה בדיוק קורה בהטמעה, ואיך מטמיעים אותה בלי להרוג את המהירות.">
+<link rel="canonical" href="https://mayi.dev/prowebs/blog/gohighlevel-calendar-widget-embed-performance">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/gohighlevel-calendar-widget-embed-performance">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/gohighlevel-calendar-widget-embed-performance">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/gohighlevel-calendar-widget-embed-performance">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "הטמעת לוח הזמנים של GoHighLevel באתר בקוד מותאם אישית - מחיר הביצועים של ווידג'ט ה-iframe, ואיך מטמיעים בלי לפגוע במהירות",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/blog/gohighlevel-calendar-widget-embed-performance"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "מה ההבדל בין הטמעת iframe ישירה (Inline) לבין widget מסוג Popup ב-GoHighLevel?",
+      "acceptedAnswer": { "@type": "Answer", "text": "הטמעת Inline מציבה את ה-iframe של הלוח ישירות בתוך הדף, והוא נטען אוטומטית לכל מי שמגיע לעמוד - גם מי שלא מתכוון לקבוע תור. הטמעת Popup מציבה רק כפתור קל-משקל בדף, וה-iframe של הלוח עצמו נטען רק כשמבקר בפועל לוחץ עליו. ההבדל קובע אם עשרות קילובייט של קוד ותוכן של צד שלישי נטענים לכולם, או רק למי שבאמת צריך אותם." }
+    },
+    {
+      "@type": "Question",
+      "name": "האם ווידג'ט להזמנת תורים פוגע בדירוג האתר בגוגל?",
+      "acceptedAnswer": { "@type": "Answer", "text": "לא באופן ישיר כ'עונש' ספציפי על ווידג'טים, אבל בעקיפין כן - אם ההטמעה מאטה את טעינת העמוד או גורמת לתזוזת תוכן (Layout Shift), היא פוגעת במדדי Core Web Vitals שהם גורם דירוג רשמי בגוגל, ובמקביל פוגעת בחוויית המשתמש ובשיעור ההמרה בעמוד עצמו - גם בלי קשר לדירוג." }
+    },
+    {
+      "@type": "Question",
+      "name": "איך בודקים בפועל אם ה-widget מאט את האתר?",
+      "acceptedAnswer": { "@type": "Answer", "text": "מריצים בדיקת מהירות (כמו PageSpeed Insights או Lighthouse) פעמיים על אותו עמוד - פעם עם ההטמעה ופעם בלעדיה (או בהשוואה בין הטמעת Inline להטמעת Popup) - ובודקים את השינוי במדדי LCP ו-INP ובמשקל הדף הכולל. השוואה כזו, לא תחושת בטן, היא מה שמראה אם ההטמעה הספציפית שלכם באמת פוגעת." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← כל המאמרים</a>
+    <div class="article__meta">SEO טכני <span>· 4.12.2026 · May I</span></div>
+    <h1>הטמעת לוח הזמנים של GoHighLevel באתר בקוד מותאם אישית - מחיר הביצועים של ווידג'ט ה-iframe, ואיך מטמיעים בלי לפגוע במהירות</h1>
+    <p class="lead">התשובה הקצרה: קוד ההטמעה הרגיל של לוח הזמנים ב-GoHighLevel הוא iframe שמביא איתו דף שלם בתוך הדף שלכם - עם הפונטים, הסקריפטים והמעקב שלו. לפי התיעוד הרשמי של גוגל להטמעות צד שלישי, הטמעות כאלה כוללות לא פעם מעל 100KB של JavaScript, ולעיתים אף קרוב ל-2MB (מקור: <a href="https://web.dev/articles/embed-best-practices" target="_blank" rel="noopener">web.dev</a>). זה פוגע במהירות הטעינה ובזמן התגובה של כל הדף שמסביב, לא רק בווידג'ט עצמו. הפתרון הוא לא להימנע מהווידג'ט, אלא לבחור את שיטת ההטמעה הנכונה ו<span class="hl">לדחות את הטעינה שלו לרגע שבו הוא באמת נחוץ</span>.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>למה הטמעה "קטנה" גוררת דף שלם בפנים</h2>
+    <p>iframe הוא לא קוד שמתמזג בדף שלכם - הוא מסגרת שטוענת דף נפרד, עם כל המשאבים שלו: HTML, CSS, פונטים, סקריפטי מעקב משל GoHighLevel, ולעיתים גם קריאות לרשתות משלוחות. מבחינת הדפדפן, זה עומס נוסף שמתחרה על רוחב פס ועל זמן עיבוד עם שאר הדף - בלי שום קשר למה שאתם כתבתם בקוד שלכם. התיעוד הרשמי של גוגל להטמעות צד שלישי אומר זאת במילים ברורות: הטמעה כזו יכולה לחסום רינדור, להתחרות על משאבי רשת עם תוכן קריטי אחר, להשפיע על מדדי Core Web Vitals, ואף לגרום לתזוזת תוכן (Layout Shift) בזמן הטעינה שלה.</p>
+
+    <h2>מה בדיוק כבד כאן - המספרים מהתיעוד הרשמי</h2>
+    <p>לפי Chrome Developers, רוב ההטמעות מצד שלישי פוגעות ב-LCP (זמן הצגת התוכן המרכזי) ובמדדי התגובתיות שהחליפו את FID - כלומר ב-INP (מקור: <a href="https://developer.chrome.com/blog/third-party-scripts" target="_blank" rel="noopener">developer.chrome.com</a>). ל-web.dev יש גם דוגמה מספרית מוחשית: דחיית טעינה (lazy load) של הטמעת וידאו נפוצה מצד שלישי - במקרה שלהם, סרטון YouTube - חוסכת כ-500KB בטעינה הראשונית של העמוד. העיקרון זהה לכל ווידג'ט iframe כבד, כולל לוח זמנים להזמנת תורים - השאלה היא לא אם יש עלות, אלא מתי משלמים אותה.</p>
+
+    <h2>שתי שיטות ההטמעה ב-GoHighLevel, וההבדל הקריטי בין השתיים</h2>
+    <ul>
+      <li><strong>הטמעת Inline</strong> - ה-iframe של הלוח מוצב ישירות בעמוד, בתוך ה-HTML שלכם. הוא נטען אוטומטית ברגע שהעמוד נטען, לכל מי שמגיע אליו - גם מי שלא הגיע כדי לקבוע תור.</li>
+      <li><strong>הטמעת Popup / כפתור הפעלה</strong> - בעמוד מוצב כפתור קל-משקל בלבד. ה-iframe הכבד של הלוח <span class="hl">נטען רק כשהמבקר בפועל לוחץ עליו</span> - לא לפני כן.</li>
+    </ul>
+    <p>ההבדל הזה הוא ההבדל בין לגרום לכל מבקר בעמוד לשלם את מחיר הביצועים של הווידג'ט, לבין לגרום רק למי שבאמת מתכוון להזמין תור לשלם אותו.</p>
+
+    <h2>מתי כל שיטה נכונה</h2>
+    <p>כשהעמוד כולו קיים בשביל אחת מטרה - לקבוע תור, כמו עמוד נחיתה ממומן של "קבעו שיחת ייעוץ" - הטמעת Inline הגיונית: הלוח הוא התוכן המרכזי, לא תוסף. גם אז כדאי להגדיר רוחב וגובה קבועים לאזור ה-iframe (או `aspect-ratio` ב-CSS) כדי שלא תיווצר תזוזת תוכן בזמן הטעינה. אבל בעמוד בית, עמוד שירות, או כל עמוד שבו קביעת תור היא פעולה משנית ולא המטרה היחידה - הטמעת Popup היא הבחירה הנכונה, כי היא חוסכת את משקל ה-iframe לרוב המבקרים שבכלל לא מתכוונים ללחוץ עליו.</p>
+
+    <h2>רשימת בדיקה מעשית להטמעה בלי לפגוע במהירות</h2>
+    <ul>
+      <li>בכל עמוד שלא מוקדש לגמרי לקביעת תור - משתמשים בהטמעת Popup/כפתור, לא ב-Inline.</li>
+      <li>אם בכל זאת משתמשים ב-Inline - קובעים רוחב וגובה מפורשים לאזור ה-iframe כדי למנוע Layout Shift.</li>
+      <li>טוענים את סקריפט הטעינה של GoHighLevel עם `defer` או `async`, כדי שהוא לא יחסום את הרינדור של שאר הדף.</li>
+      <li>אם ה-iframe נמצא מתחת לקצה המסך הראשוני, מוסיפים לו `loading="lazy"` כדי שהדפדפן ידחה את הטעינה שלו.</li>
+      <li>בודקים את ההשפעה בפועל עם PageSpeed Insights לפני ואחרי ההטמעה - לא מסתפקים בהרגשה ש"זה נראה בסדר".</li>
+    </ul>
+
+    <h2>מה שבטוח לא כדאי</h2>
+    <p>הטעות הנפוצה ביותר: להטמיע את הלוח כ-Inline ממש בראש עמוד הבית "כדי שיהיה בולט", מתוך מחשבה שזה ייראה מזמין. בפועל, זה אומר ש<span class="hl">כל מבקר בעמוד הבית משלם את מחיר הביצועים</span> של ווידג'ט כבד - כולל מי שרק בדק מי אתם, ועדיין רחוק מהחלטה לקבוע תור. ההמרה לא עולה בזכות המיקום הזה, אבל מהירות הטעינה כן נפגעת לכולם. הכפתור שמוביל לפופ-אפ עושה בדיוק את אותה עבודה שיווקית - בלי לגבות את המחיר הזה מכל מי שלא צריך אותו.</p>
+
+    <div class="article-related">
+      <h2>מאמרים קשורים</h2>
+      <ul>
+      <li><a href="gohighlevel-funnel-builder-vs-custom-code.html">בילדר ה-Funnels של GoHighLevel מול דף נחיתה בקוד מותאם אישית</a></li>
+      <li><a href="inp-interaction-speed-core-web-vitals.html">INP - מדד התגובה ללחיצה שהחליף את FID ב-Core Web Vitals</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>בונים אתר עם אוטומציה שלא מכבידה עליו?</h2>
+      <p>אנחנו משלבים קוד מותאם אישית עם GoHighLevel בלי להתפשר על מהירות הטעינה - כל הטמעה נבדקת לפני שהיא עולה לאוויר.</p>
+      <a href="../#lead-form" class="btn btn--pink">
+        <span class="btn__txt">מתחילים מכאן</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="rtl" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">קפה ועוגייה לפני שנתחיל?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">אנחנו משתמשים בעוגיות כדי לשפר את החוויה, לזכור העדפות ולהבין מה עובד. בלי קטנוניות - רק כדי שהאתר יהיה טוב יותר.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">יאללה, מגיע לכם</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">רק קפה, תודה</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>
