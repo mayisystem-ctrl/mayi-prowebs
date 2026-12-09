@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Consent Mode v2 - מה באנר העוגיות באתר שלכם חייב לעשות בקוד, לא רק להציג | May I</title>
+<meta name="description" content="מאז מרץ 2024 גוגל ממפה אוטומטית הטמעות ישנות ל-Consent Mode v2 לכל תנועה מהאיחוד האירופי. מה זה אומר בפועל לבאנר העוגיות, ולמה באנר ויזואלי בלי שני אותות קוד לא מספיק ל-GA4 ול-Google Ads.">
+<link rel="canonical" href="https://mayi.dev/prowebs/blog/consent-mode-v2-cookie-banner-ga4-meta-pixel">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/consent-mode-v2-cookie-banner-ga4-meta-pixel">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/consent-mode-v2-cookie-banner-ga4-meta-pixel">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/consent-mode-v2-cookie-banner-ga4-meta-pixel">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Google Consent Mode v2 - מה באנר העוגיות באתר שלכם חייב לעשות בקוד, לא רק להציג",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/blog/consent-mode-v2-cookie-banner-ga4-meta-pixel"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "מה ההבדל בין Consent Mode v1 ל-Consent Mode v2?",
+      "acceptedAnswer": { "@type": "Answer", "text": "גרסה 1 העבירה לגוגל רק שני אותות - ad_storage ו-analytics_storage. גרסה 2 הוסיפה שני אותות נוספים, ad_user_data ו-ad_personalization, שנדרשים כדי להמשיך להשתמש במדידת מודעות, פרסונליזציה ורימרקטינג לתנועה מהאיחוד האירופי. מי שהטמיע רק v1, גוגל ממפה לו את ad_storage לערך של ad_user_data אוטומטית ממרץ 2024." }
+    },
+    {
+      "@type": "Question",
+      "name": "מה קורה אם לא מעבירים את אותות ההסכמה לגוגל כמו שצריך?",
+      "acceptedAnswer": { "@type": "Answer", "text": "לפי גוגל, כשהאות ad_user_data מסומן כ'נדחה', נתוני ההמרה שמבוססים על click ID שנשלחים ל-Google Ads מוגבלים, ו-Google Signals לא מצטבר נתונים עבור אותה תנועה. בפועל זה לא רק מפחית פרסום ממוקד - זה גם פוגע בדיווח ההמרות ב-GA4 עצמו, הרבה לפני שמישהו שם לב." }
+    },
+    {
+      "@type": "Question",
+      "name": "עסק ישראלי שלא מוכר באירופה חייב את זה בכלל?",
+      "acceptedAnswer": { "@type": "Answer", "text": "לפי גוגל, אם לא מפרסמים לתנועה מהאיחוד האירופי, אין פעולה נדרשת מבחינת Consent Mode v2. אבל כל אתר שמקבל תנועה אורגנית מגולשים באירופה, או מריץ קמפיינים גלובליים שלא מסננים לפי מדינה, כבר נחשב חשוף - והבדיקה הנכונה היא בדוח ההסכמה של GA4 עצמו, לא הנחה." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← כל המאמרים</a>
+    <div class="article__meta">אוטומציה <span>· 7.12.2026 · May I</span></div>
+    <h1>Google Consent Mode v2 - מה באנר העוגיות באתר שלכם חייב לעשות בקוד, לא רק להציג</h1>
+    <p class="lead">התשובה הקצרה: Consent Mode v2 הוא הדרך שבה האתר שלכם מדווח לגוגל מה המשתמש הסכים לו - לא עוד באנר עוגיות ויזואלי בלבד, אלא <span class="hl">שני אותות קוד נוספים</span> (ad_user_data ו-ad_personalization) שחייבים לרוץ ב-gtag בכל טעינת עמוד. מאז מרץ 2024 גוגל ממפה אוטומטית הטמעות ישנות (Consent Mode v1) לפורמט הזה לכל תנועה מהאיחוד האירופי שמשתמשת ב-Google Ads, Analytics, Search Ads 360 או Display & Video 360 (מקור: <a href="https://support.google.com/tagmanager/answer/14754100" target="_blank" rel="noopener">support.google.com</a>). מי שבנה באנר עוגיות שרק "נראה טוב" בלי לשלוח את האותות האלה בפועל, לא מאבד רק פרסום ממוקד - הוא מאבד חלק מהדיווח על המרות ב-GA4 עצמו.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>מה באמת השתנה</h2>
+    <p>עד לא מזמן, Consent Mode (גרסה 1) העביר לגוגל שני אותות בלבד - ad_storage (האם אפשר לשמור עוגיות פרסום) ו-analytics_storage (האם אפשר לשמור עוגיות אנליטיקס). זה היה מספיק כדי להחליט אם לטעון עוגייה, אבל לא מספיק כדי לעמוד בדרישות הרגולטוריות החדשות של גוגל לתנועה מהאיחוד האירופי. לפי העמוד הרשמי של גוגל, כדי להמשיך להשתמש בתגיות למדידה, לפרסונליזציה ולרימרקטינג לתנועה מה-EEA, חייבים לאסוף הסכמה ולהעביר אותה לגוגל בפורמט החדש (מקור: <a href="https://support.google.com/google-ads/answer/13695607" target="_blank" rel="noopener">support.google.com</a>). מי שהיה לו רק v1, גוגל מיפתה לו אוטומטית את ad_storage לערך של ad_user_data ממרץ 2024 - אבל המיפוי האוטומטי הזה הוא פתרון ביניים, לא הטמעה תקנית.</p>
+
+    <h2>שני האותות שחייבים להישלח</h2>
+    <ul>
+      <li><strong>ad_user_data</strong> - האם אפשר לשלוח לגוגל נתוני משתמש לצורך מדידת מודעות. כשהוא "נדחה", נתוני המרה שמבוססים על click ID שנשלחים ל-Google Ads מוגבלים, ו-Google Signals לא מצטבר נתונים לאותה תנועה (מקור: <a href="https://support.google.com/google-ads/answer/13802165" target="_blank" rel="noopener">support.google.com</a>).</li>
+      <li><strong>ad_personalization</strong> - האם אפשר להשתמש בנתונים לפרסום מותאם אישית (רימרקטינג, קהלים).</li>
+    </ul>
+    <p>שני האותות האלה מצטרפים ל-ad_storage ו-analytics_storage הקיימים, ולכולם צריך להיות ערך מוגדר - granted או denied - כבר בקריאת gtag('consent', 'default', ...) הראשונה, לפני שהתגיות עצמן נטענות. ל-GA4 יש עמוד ייעודי שמסמן חוסרים באותות הסכמה לתנועה מה-EEA, וזה הדרך הכי מהירה לבדוק אם ההטמעה שלכם באמת שולחת את מה שהיא צריכה (מקור: <a href="https://support.google.com/analytics/answer/14275483" target="_blank" rel="noopener">support.google.com</a>).</p>
+
+    <h2>באנר עוגיות "יפה" לא מספיק</h2>
+    <p>הרבה תבניות ובילדרים מוסיפים באנר עוגיות שחוסם סקריפטים ויזואלית - מציג הודעה, מקבל קליק, ונעלם. זה לא מה שגוגל בודקת. ה<span class="hl">קוד חייב לקרוא בפירוש</span> ל-gtag('consent', 'default', {...}) עם כל הערכים כ"denied" לפני שה-GA4 וה-Meta Pixel נטענים, ואז לקרוא ל-gtag('consent', 'update', {...}) רק כשהמשתמש בפועל לוחץ "מאשר". אם הבאנר רק מסתיר ויזואלית אבל הסקריפטים של GA4 ו-Meta נטענים ורצים מתחת, לא עוזר שום באנר - הנתונים כבר נאספו לפני שהוסכם.</p>
+
+    <h2>מה קורה אם מסרבים (או לא מעבירים אותות בכלל)</h2>
+    <p>סירוב להסכמה לא עוצר רק מודעות ממוקדות. לפי גוגל, כש-ad_user_data מסומן כ"נדחה", נתוני ההמרה שמבוססים על click ID מוגבלים, ו-Google Signals לא מצטבר כלל לאותה תנועה. בפועל זה אומר שחלק מהדוחות ב-GA4 - לא רק קמפיינים ממומנים - נראים שונה מהתנועה האמיתית, הרבה לפני שמישהו שם לב לפער. זו הסיבה שבדיקת עמוד ההסכמה ב-GA4 (ולא רק "האם הבאנר מופיע") היא הצעד הראשון לפני שמסיקים מסקנות מדוחות המרה.</p>
+
+    <h2>למי זה נוגע בפועל</h2>
+    <p>לפי גוגל, מי שלא מפרסם לתנועה מהאיחוד האירופי לא צריך פעולה נוספת. אבל כל אתר עם תנועה אורגנית מגולשים באירופה, או קמפיין גלובלי שלא מסונן לפי מדינה, כבר נחשב חשוף. זה נפרד מהחובות שחלות על עסק ישראלי מתיקון 13 לחוק הגנת הפרטיות, שחל על כל איסוף פרטים בטופס ליד בלי קשר לפרסום בכלל - שני הנושאים נפגשים, אבל לא חופפים.</p>
+
+    <div class="article-related">
+      <h2>מאמרים קשורים</h2>
+      <ul>
+      <li><a href="conversion-tracking-ga4-meta-capi-ghl.html">מעקב המרות עם GA4, Meta CAPI ו-GoHighLevel</a></li>
+      <li><a href="privacy-law-amendment-13-israel-lead-forms-crm.html">תיקון 13 לחוק הגנת הפרטיות - מה המשמעות לטופס הליד ולחשבון ה-CRM</a></li>
+      <li><a href="gdpr-ccpa-lead-forms-crm-compliance.html">פרטיות בטפסי לידים ו-CRM - מה GDPR ו-CCPA דורשים</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>לא בטוחים שההטמעה שלכם תקינה?</h2>
+      <p>אנחנו בונים אתרים בקוד מותאם אישית עם Consent Mode v2 מוטמע נכון מההתחלה - לא באנר שמסתיר, אלא אותות שבאמת נשלחים.</p>
+      <a href="../#lead-form" class="btn btn--pink">
+        <span class="btn__txt">מתחילים מכאן</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="rtl" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">קפה ועוגייה לפני שנתחיל?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">אנחנו משתמשים בעוגיות כדי לשפר את החוויה, לזכור העדפות ולהבין מה עובד. בלי קטנוניות - רק כדי שהאתר יהיה טוב יותר.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">יאללה, מגיע לכם</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">רק קפה, תודה</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>
