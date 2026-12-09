@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Optimization & LCP - Why Your Heavy Hero Image Is Usually Why the Site Loads Slowly | May I</title>
+<meta name="description" content="LCP is the Core Web Vital Google only rates \"good\" under 2.5 seconds, and on most pages that element is an image. A practical guide to optimizing images without sacrificing visual quality.">
+<link rel="canonical" href="https://mayi.dev/prowebs/en/blog/image-optimization-lcp-core-web-vitals">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/image-optimization-lcp-core-web-vitals">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/image-optimization-lcp-core-web-vitals">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/image-optimization-lcp-core-web-vitals">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Image Optimization and LCP - Why Your Heavy Hero Image Is Usually Why Your Site Loads Slowly, and How to Fix It Without Sacrificing Quality",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs/en" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/en/blog/image-optimization-lcp-core-web-vitals"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What's the difference between LCP and other speed metrics like FCP?",
+      "acceptedAnswer": { "@type": "Answer", "text": "FCP (First Contentful Paint) measures when the first pixel appears on the page - it could be a background stripe or a tiny heading. LCP (Largest Contentful Paint) measures when the largest visible element finishes rendering - on most sites, that's the hero image or a large headline. Google uses LCP, not FCP, to decide whether a page 'feels loaded' from the visitor's point of view." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should my hero image load with lazy loading?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. loading=\"lazy\" is meant for images below the fold that aren't visible on first load. Adding it to an image that's an LCP candidate deliberately delays its download - the exact opposite of what you want. The hero image should get fetchpriority=\"high\", not loading=\"lazy\"." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which image format is best for a business website - JPEG, WebP, or AVIF?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For most photographic images, WebP or AVIF compress more efficiently than JPEG at a comparable visual quality - which is exactly what Google's own Lighthouse audit, 'Serve images in next-gen formats,' checks for. The safest approach is serving the modern format with a JPEG fallback inside a picture element, so older browsers still get a valid image." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← All Articles</a>
+    <div class="article__meta">Technical SEO <span>· Dec 9, 2026 · May I</span></div>
+    <h1>Image Optimization and LCP - Why Your Heavy Hero Image Is Usually Why Your Site Loads Slowly, and How to Fix It Without Sacrificing Quality</h1>
+    <p class="lead">Short answer: on most pages on the web, the element Google measures for LCP (Largest Contentful Paint) is a single image - usually the above-the-fold hero image. Google only rates LCP "good" under <span class="hl">2.5 seconds</span>. When that one image is in the wrong format, missing explicit dimensions, or loaded with the wrong priority, it's the single factor that drags down the entire loading experience - regardless of how lean the design or code around it is.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>What LCP actually measures, and why Google picked this metric</h2>
+    <p>Largest Contentful Paint is one of Google's three official Core Web Vitals, and it measures when the largest visible element on the page finishes rendering - not the first pixel (that's FCP), but the meaningful element that actually makes a page feel "ready." Google's official thresholds: under 2.5 seconds is "good," 2.5 to 4 seconds is "needs improvement," and over 4 seconds is "poor" (source: <a href="https://web.dev/articles/lcp" target="_blank" rel="noopener">web.dev</a>).</p>
+    <p>The part most site owners miss: per Google's own web.dev team, <span class="hl">on most pages on the web, the LCP element is an image</span>, not a text heading (source: <a href="https://web.dev/blog/common-misconceptions-lcp" target="_blank" rel="noopener">web.dev</a>). So when your site's LCP score is poor, the cause is usually one specific image - not a vague "the whole site is heavy."</p>
+
+    <h2>How much images actually weigh today</h2>
+    <p>Per HTTP Archive's 2024 Web Almanac, which scanned millions of real-world pages (October 2024 data), the median mobile page weighs 2,311 KB total - and 900 KB of that, about 39%, is images alone. On desktop the numbers run even higher: the median page weighs 2,652 KB, with 1,054 KB of that being images (source: <a href="https://almanac.httparchive.org/en/2024/page-weight" target="_blank" rel="noopener">almanac.httparchive.org</a>). Those are median figures - an ordinary site, not an extreme one. This is exactly where a generic template site loses: images uploaded straight from a camera or a stock library, with zero processing.</p>
+
+    <h2>Three mistakes that make a hero image heavy</h2>
+    <ul>
+      <li><strong>Source resolution instead of actual display size.</strong> An image shot at 4,000 pixels and displayed at 800 pixels wide in the browser still gets downloaded at full size, unless a <code>srcset</code> is set up with versions sized for each screen width.</li>
+      <li><strong>An old format instead of a modern one.</strong> JPEG and PNG compress less efficiently than WebP or AVIF at comparable visual quality - which is exactly why Google's official Lighthouse audit, "Serve images in next-gen formats," exists in the first place.</li>
+      <li><strong>No dimensions set in advance.</strong> Without <code>width</code> and <code>height</code> (or CSS <code>aspect-ratio</code>), the browser can't reserve space for the image ahead of time - which also causes layout shift, not just a poor LCP.</li>
+      <li><strong>Inverted loading priority.</strong> The most common mistake we see in page builders: the hero image loads with <code>loading="lazy"</code> "to save bandwidth" - on the exact image the visitor needs to see first.</li>
+    </ul>
+
+    <h2>What actually gets fixed</h2>
+    <p>Four concrete fixes, in order of impact on LCP:</p>
+    <ul>
+      <li>Export the hero image at the size it's actually displayed (with additional <code>srcset</code> versions for different screens), not at source size.</li>
+      <li>Serve it as WebP or AVIF with a JPEG fallback inside a <code>picture</code> tag, so older browsers still get a valid image.</li>
+      <li>Add <code>fetchpriority="high"</code> to the LCP image only, and <span class="hl">never</span> <code>loading="lazy"</code> - the latter is reserved strictly for below-the-fold images.</li>
+      <li>Set <code>width</code>, <code>height</code>, or <code>aspect-ratio</code> on every image on the site, so the browser reserves its space regardless of download speed.</li>
+    </ul>
+
+    <h2>Why a page builder falls short here, even when it's "fast" on paper</h2>
+    <p>Most page builders - including GoHighLevel's native Funnels builder - upload one image and handle its display versions automatically, but don't always give you control over loading priority or format choice per image. That's not always a problem - for a single campaign-focused landing page, it's usually plenty. But on a website that needs to serve both organic search and returning visitors, code-level control over every image is the difference between a 1.8-second LCP and a 4.5-second LCP on the exact same image.</p>
+
+    <p>One thing worth being clear about: fast loading is necessary, but not sufficient. A page that loads fast won't necessarily get cited by ChatGPT or Perplexity if its direct answer is buried deep in the text - a study of ChatGPT citations found that 44.2% of citations come from the first 30% of a document (source: <a href="https://searchengineland.com/chatgpt-citations-content-study-469483" target="_blank" rel="noopener">searchengineland.com</a>). A fast hero image leading into a clear opening paragraph is the combination that works - not one without the other.</p>
+
+    <div class="article-related">
+      <h2>Related Articles</h2>
+      <ul>
+      <li><a href="site-speed-core-web-vitals.html">Site Speed & Core Web Vitals</a></li>
+      <li><a href="inp-interaction-speed-core-web-vitals.html">INP - The Click-Responsiveness Metric</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>Is your site slower than it looks?</h2>
+      <p>We build websites with custom code, including precise handling of every image - format, size, and loading priority - so LCP is never left to chance.</p>
+      <a href="/prowebs/en/#lead-form" class="btn btn--pink">
+        <span class="btn__txt">Get started</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="ltr" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">Coffee and a cookie before we start?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">We use cookies to improve your experience, remember preferences, and understand what's working. Nothing sneaky - just to make the site better.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">Sure, go for it</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">Just coffee, thanks</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>
