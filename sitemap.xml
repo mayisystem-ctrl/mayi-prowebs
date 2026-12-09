@@ -26,6 +26,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mayi.dev/prowebs/blog/consent-mode-v2-cookie-banner-ga4-meta-pixel</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mayi.dev/prowebs/en/blog/consent-mode-v2-cookie-banner-ga4-meta-pixel</loc>
+    <lastmod>2026-12-07</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mayi.dev/prowebs/blog/gohighlevel-calendar-widget-embed-performance</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.6</priority>
