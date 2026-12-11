@@ -16,6 +16,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mayi.dev/prowebs/blog/image-optimization-lcp-core-web-vitals</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mayi.dev/prowebs/en/blog/image-optimization-lcp-core-web-vitals</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mayi.dev/prowebs/blog/consent-mode-v2-cookie-banner-ga4-meta-pixel</loc>
     <lastmod>2026-12-07</lastmod>
     <priority>0.6</priority>
