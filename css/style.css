@@ -1,4 +1,6 @@
-@import url("../assets/fonts/rubik/rubik.css");
+/* Rubik is loaded via <link rel="stylesheet"> in index.html <head>, not
+   @import — @import is discovered only after this file itself downloads and
+   parses, delaying the font request and risking a late metrics swap. */
 
 /* ============================================================
    May i — prowebs · Design System Foundation

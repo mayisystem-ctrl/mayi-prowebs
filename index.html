@@ -39,6 +39,16 @@
 
   <!-- Preload local fonts -->
   <link rel="preload" href="assets/fonts/os-aran/os-aran-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/os-aran/os-aran-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/os-aran/os-aran-500.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Rubik hebrew cut — one file covers every weight used on the page (see
+       rubik.css: weights 400/600/700 all point at this same unicode-range).
+       Preloaded (and rubik.css loaded directly below, not via @import) so it
+       never arrives late: a late metrics swap inside a pinned ScrollTrigger
+       section is what forced a mid-scroll ScrollTrigger.refresh() and the
+       full-page jump that caused it — see the refresh guard further down. -->
+  <link rel="preload" href="assets/fonts/rubik/iJWKBXyIfDnIV7nDrXyw023e1Ik.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/rubik/rubik.css">
   <!-- loader headline shows on first paint in Dancing Script (Latin subset) —
        preload it so it's already downloading instead of only being discovered
        after showcase.css's @import chain resolves (see below) -->
@@ -963,7 +973,23 @@
           else if (t < 0.6) gsap.set(people, { autoAlpha: 0 });
         });
 
-        document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+        // Fonts should already be preloaded (see <head>) by the time this
+        // resolves, but if it's still pending, a refresh here would recompute
+        // every pin's spacer height and yank the page mid-scroll. Skipping it
+        // outright would leave a genuinely stale pin (wrong end distance from
+        // the font-swap reflow) broken for the rest of the session, so retry
+        // on scroll-stop instead of giving up after one active pin.
+        document.fonts && document.fonts.ready.then(() => {
+          let scrollStopTimer = null;
+          const tryRefresh = () => {
+            if (ScrollTrigger.getAll().some(st => st.isActive)) return;
+            ScrollTrigger.refresh();
+            removeEventListener('scroll', onScroll);
+          };
+          const onScroll = () => { clearTimeout(scrollStopTimer); scrollStopTimer = setTimeout(tryRefresh, 200); };
+          addEventListener('scroll', onScroll, { passive: true });
+          tryRefresh();
+        });
       }
 
       // ---- Section 2.5: expertise wormhole scroll sequence ----
@@ -1291,19 +1317,23 @@
         const setHTML = track.innerHTML;               // one original set of cards
         const perSet = track.children.length;
         track.innerHTML += setHTML;                    // at least 2 copies for the loop
-        // one set's stride (cards + gaps) — the loop period
-        const setW = () => track.children[perSet].offsetLeft - track.children[0].offsetLeft;
+        // one set's stride (cards + gaps) — the loop period. Reading
+        // offsetLeft forces a layout, so this is cached and only
+        // recomputed on fill()/resize — not on every drift() frame.
+        const measureW = () => track.children[perSet].offsetLeft - track.children[0].offsetLeft;
+        let cachedW = measureW();
         // append sets until the track always covers the viewport at any offset in [0, setW)
         const fill = () => {
           let guard = 0;
-          while (track.scrollWidth < mq.clientWidth + 2 * setW() && guard++ < 8) {
+          while (track.scrollWidth < mq.clientWidth + 2 * cachedW && guard++ < 8) {
             track.insertAdjacentHTML('beforeend', setHTML);
             [...track.children].slice(-perSet).forEach(bindCard);
           }
+          cachedW = measureW();
         };
         let off = 0, hover = false, playing = false, dragging = false, moved = 0, lastX = 0;
         const SPEED = 0.45;
-        const wrap = (v) => { const h = setW(); return ((v % h) + h) % h; };
+        const wrap = (v) => ((v % cachedW) + cachedW) % cachedW;
 
         let mqVisible = true;
         new IntersectionObserver(([en]) => { mqVisible = en.isIntersecting; }, { rootMargin: '200px' }).observe(mq);
