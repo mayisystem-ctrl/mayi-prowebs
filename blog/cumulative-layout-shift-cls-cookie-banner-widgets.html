@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cumulative Layout Shift (CLS) - למה הדף שלכם "קופץ", ואיך זה פוגע גם בדירוג וגם בהמרה | May I</title>
+<meta name="description" content="81.7% מהאתרים ברשת כבר עוברים את מבחן ה-CLS - אבל דווקא באנר העוגיות, ווידג'ט GoHighLevel וטופס הליד שלכם הם לרוב הגורם שגורם לדף לקפוץ. מה זה CLS ואיך מתקנים.">
+<link rel="canonical" href="https://mayi.dev/prowebs/blog/cumulative-layout-shift-cls-cookie-banner-widgets">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/cumulative-layout-shift-cls-cookie-banner-widgets">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/cumulative-layout-shift-cls-cookie-banner-widgets">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/cumulative-layout-shift-cls-cookie-banner-widgets">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Cumulative Layout Shift (CLS) - למה הדף שלכם קופץ, ואיך זה פוגע גם בדירוג וגם בהמרה",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/blog/cumulative-layout-shift-cls-cookie-banner-widgets"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "מה ההבדל בין CLS ל-LCP ו-INP?",
+      "acceptedAnswer": { "@type": "Answer", "text": "שלושתם הם Core Web Vitals של גוגל, אבל כל אחד מודד דבר אחר. LCP מודד כמה זמן לוקח לאלמנט הגדול ביותר בדף (לרוב תמונת הגיבור) להיטען. INP מודד כמה זמן לוקח לדף להגיב ללחיצה של המשתמש. CLS לא מודד זמן בכלל - הוא מודד יציבות ויזואלית, כלומר כמה אלמנטים בדף זזים ממקום למקום בלי שהמשתמש ציפה לכך." }
+    },
+    {
+      "@type": "Question",
+      "name": "האם באנר עוגיות תמיד גורם ל-CLS גרוע?",
+      "acceptedAnswer": { "@type": "Answer", "text": "לא. הבעיה לא בעצם קיום הבאנר, אלא בדרך שבה הוא מוטמע. אם מוקצה לו מראש מקום קבוע בדף (למשל שטח שמור בתחתית המסך), הוא לא גורם לקפיצה. הבעיה מתחילה כשהבאנר 'נדחס' לדף אחרי שהתוכן כבר נטען, ודוחף את כל מה שמעליו כלפי מטה." }
+    },
+    {
+      "@type": "Question",
+      "name": "איך בודקים את ציון ה-CLS של אתר קיים?",
+      "acceptedAnswer": { "@type": "Answer", "text": "הדרך המהימנה ביותר היא PageSpeed Insights או דוח Core Web Vitals בתוך Google Search Console, כי שניהם מציגים נתוני שדה אמיתיים מגולשים אמיתיים (CrUX) ולא רק הדמיה במעבדה. כלי הפיתוח של Chrome (לשונית Performance) מראים גם בדיוק אילו אלמנטים גרמו לכל קפיצה ספציפית." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← כל המאמרים</a>
+    <div class="article__meta">SEO טכני <span>· 16.12.2026 · May I</span></div>
+    <h1>Cumulative Layout Shift (CLS) - למה הדף שלכם "קופץ", ואיך זה פוגע גם בדירוג וגם בהמרה</h1>
+    <p class="lead">התשובה הישירה: Cumulative Layout Shift (CLS) הוא המדד שבודק כמה אלמנטים בדף "קופצים" ממקום למקום בלי שהגולש ציפה לכך, וגוגל מגדירה ציון עד 0.1 כ"טוב" ומעל 0.25 כ"גרוע", במדידה על האחוזון ה-75 של הביקורים (מקור: <a href="https://web.dev/articles/defining-core-web-vitals-thresholds" target="_blank" rel="noopener">web.dev</a>). לפי נתוני ה-Chrome UX Report העדכניים של גוגל, ל-81.7% מהאתרים ברשת כבר יש ציון CLS טוב - אבל אצל עסק קטן עם אתר מותאם אישית או דף נחיתה ב-GoHighLevel, <span class="hl">דווקא האלמנטים הכי "חשובים" לעסק - באנר עוגיות, ווידג'ט לוח זמנים, טופס ליד</span> - הם אלה שגורמים לדף לקפוץ בדיוק ברגע שהגולש מנסה ללחוץ (מקור: <a href="https://developer.chrome.com/docs/crux/release-notes" target="_blank" rel="noopener">Chrome UX Report</a>).</p>
+  </article>
+
+  <div class="article-body">
+    <h2>למה זה בכלל קובע - גם לגוגל וגם לגולש האמיתי</h2>
+    <p>CLS הוא אחד משלושת ה-Core Web Vitals של גוגל, לצד LCP (מהירות טעינה) ו-INP (זמן תגובה ללחיצה), והוא גורם דירוג רשמי מאז יוני 2021. אבל מעבר לדירוג, קפיצת דף היא בדיוק מה שגורם לגולש ללחוץ בטעות על הכפתור הלא נכון, לאבד את המקום שבו היה קורא, או לעזוב באמצע מילוי טופס ליד כי השדה שבו הקליד "ברח" לו למטה. זו לא בעיה קוסמטית - זו חוויה שמרגישה לא מקצועית, בדיוק ברגע שהגולש הכי קרוב להשאיר פרטים.</p>
+
+    <h2>שלושת הגורמים שהכי נפוצים אצל עסק קטן</h2>
+    <ul>
+      <li><strong>באנר עוגיות שנטען באיחור.</strong> אם הבאנר מוזרק לדף רק אחרי שהתוכן כבר התייצב, הוא דוחף את כל מה שמעליו כלפי מטה - בדיוק הנקודה שהרחבנו עליה במאמר על <a href="consent-mode-v2-cookie-banner-ga4-meta-pixel.html">Google Consent Mode v2</a>.</li>
+      <li><strong>ווידג'ט לוח זמנים או טופס ליד שמוטמע כ-iframe.</strong> הטמעת Popup של GoHighLevel לרוב לא גורמת לקפיצה כי היא נפתחת מעל התוכן, אבל הטמעת Inline שנטענת באיחור כן יכולה לדחוף תוכן - פירטנו על ההבדל במאמר על <a href="gohighlevel-calendar-widget-embed-performance.html">הטמעת לוח הזמנים של GoHighLevel</a>.</li>
+      <li><strong>פונטים מותאמים אישית שמתחלפים אחרי הטעינה (FOUT).</strong> כשפונט Web מחליף פונט ברירת מחדל של הדפדפן, והם לא תואמים בגודל וברוחב השורה, כל הטקסט בדף זז. web.dev מציין זאת במפורש כאחד הגורמים השכיחים ביותר לקפיצות (מקור: <a href="https://web.dev/articles/cls" target="_blank" rel="noopener">web.dev</a>).</li>
+      <li><strong>תמונות ובאנרים בלי מידות מוגדרות מראש.</strong> תמונה בלי width/height או aspect-ratio "תופסת" שטח של אפס פיקסלים עד שהיא נטענת, ואז דוחפת הכל כלפי מטה ברגע שהיא מופיעה.</li>
+    </ul>
+    <p>ולא רק גוגל - גם מנועי AI שסורקים ומעבדים דפים יכולים "לתפוס" גרסה שבה הפסקה הפותחת שלכם כבר זזה למטה בגלל אלמנט שהוזרק מעליה רגע לפני שה-snapshot נלקח. מחקר של Kevin Indig על ציטוטי ChatGPT מצא ש-44.2% מהציטוטים מגיעים מה-30% הראשונים של המסמך (מקור: <a href="https://searchengineland.com/chatgpt-citations-content-study-469483" target="_blank" rel="noopener">searchengineland.com</a>) - אז אם בדיוק הפסקה הזו לא יציבה, אתם מפסידים גם שם.</p>
+
+    <h2>איך בודקים את ה-CLS של האתר שלכם בפועל</h2>
+    <p>הדרך המהימנה ביותר היא <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a> או דוח Core Web Vitals בתוך Google Search Console - שניהם מציגים נתוני שדה אמיתיים מגולשים אמיתיים (CrUX), ולא רק הדמיה חד-פעמית במעבדה. בכלי הפיתוח של Chrome, לשונית Performance מראה בדיוק אילו אלמנטים ספציפיים גרמו לכל קפיצה - זה מה שהופך את התיקון ממשוער לממוקד.</p>
+
+    <h2>התיקונים הקונקרטיים שעובדים</h2>
+    <ul>
+      <li>להקצות מראש שטח קבוע לבאנר עוגיות - גובה מינימלי שמור בפריסה, לא הזרקה שדוחפת תוכן קיים.</li>
+      <li>להטמיע ווידג'טים חיצוניים (לוח זמנים, צ'אט) עם placeholder בגובה קבוע עד שהם נטענים במלואם.</li>
+      <li>להגדיר <code>font-display: optional</code> או <code>swap</code> עם preload לקבצי הפונט הקריטיים, כדי לצמצם את הקפיצה כשהפונט האמיתי נטען.</li>
+      <li>להוסיף <code>width</code> ו-<code>height</code> או <code>aspect-ratio</code> בקוד לכל תמונה ובאנר, כולל תמונות שנטענות ב-lazy loading.</li>
+      <li>להימנע מהזרקת תוכן חדש מעל תוכן קיים אחרי שהדף כבר נטען - אם חייבים להוסיף משהו דינמי, להוסיף אותו מתחת לקיפול או בתוך שטח שכבר שמור לו.</li>
+    </ul>
+
+    <h2>טעות נפוצה - לתקן רק את מה שהציון "רואה"</h2>
+    <p>אפשר "לרמות" את הציון על ידי האטת האנימציה של אלמנט נודד, כך שהוא טכנית לא נחשב קפיצה חדה - אבל הגולש עדיין רואה דף שזז. התיקון האמיתי מטפל בסיבת השורש (שטח שמור, מידות מוגדרות), לא רק במספר שה-Lighthouse מחזיר.</p>
+
+    <div class="article-related">
+      <h2>מאמרים קשורים</h2>
+      <ul>
+      <li><a href="gohighlevel-calendar-widget-embed-performance.html">הטמעת לוח הזמנים של GoHighLevel - מחיר הביצועים</a></li>
+      <li><a href="consent-mode-v2-cookie-banner-ga4-meta-pixel.html">Google Consent Mode v2 - מה באנר העוגיות חייב לעשות בקוד</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>האתר שלכם קופץ ואתם לא בטוחים למה?</h2>
+      <p>אנחנו בונים אתרים ודפי נחיתה בקוד מותאם אישית שמתוכננים מראש ליציבות ויזואלית - לא תיקון בדיעבד אחרי שהבעיה כבר פגעה בהמרה.</p>
+      <a href="../#lead-form" class="btn btn--pink">
+        <span class="btn__txt">מתחילים מכאן</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="rtl" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">קפה ועוגייה לפני שנתחיל?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">אנחנו משתמשים בעוגיות כדי לשפר את החוויה, לזכור העדפות ולהבין מה עובד. בלי קטנוניות - רק כדי שהאתר יהיה טוב יותר.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">יאללה, מגיע לכם</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">רק קפה, תודה</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>
