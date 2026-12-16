@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cumulative Layout Shift (CLS) - Most Sites Already Pass It, So Why Do Widgets and Fonts Wreck Yours | May I</title>
+<meta name="description" content="88.9% of websites already rate 'good' on CLS. Why a calendar widget, a custom font, or a late-loading banner can still drag yours below the threshold - and what to actually fix in code.">
+<link rel="canonical" href="https://mayi.dev/prowebs/en/blog/layout-shift-cls-core-web-vitals">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/layout-shift-cls-core-web-vitals">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/layout-shift-cls-core-web-vitals">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/layout-shift-cls-core-web-vitals">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Cumulative Layout Shift (CLS) - Most Sites Already Pass This Stability Metric, and a Calendar Widget or a Custom Font Can Still Knock You Below the Threshold",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs/en" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/en/blog/layout-shift-cls-core-web-vitals"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as a good CLS score?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Per Google's official definition, a score of 0.1 or less is 'good', above 0.25 is 'poor', and everything between is 'needs improvement' - measured at the 75th percentile of real user loads, not a single lab test." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a calendar widget cause CLS if it's supposed to help customers book an appointment?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because a third-party widget like a calendar iframe loads its real content after the page has already painted, and without a reserved height in the container around it, it pushes everything below it down the moment it finishes loading - which is exactly the definition of a layout shift." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does fixing CLS actually affect conversions, or is it just a technical number?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Per an analysis of retailer Farfetch published by Google's Core Web Vitals team, every 0.01 reduction in CLS score was tied to an average 3.1% drop in page exit rate - so the business impact is real, not just theoretical." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← All Articles</a>
+    <div class="article__meta">Technical SEO <span>· Dec 14, 2026 · May I</span></div>
+    <h1>Cumulative Layout Shift (CLS) - Most Sites Already Pass This Stability Metric, and a Calendar Widget or a Custom Font Can Still Knock You Below the Threshold</h1>
+    <p class="lead">Short answer: CLS measures how much a page "jumps" without the user asking it to - every time a visible element moves between rendered frames, it counts. Per Google's official definition, a score of <span class="hl">0.1 or less is "good"</span> and 0.25 or more is "poor", measured at the 75th percentile (source: <a href="https://web.dev/articles/cls" target="_blank" rel="noopener">web.dev</a>). It's actually the one Core Web Vital most sites already pass by default - a corewebvitals.io crawl of 225,631 sites from November 2026 found 88.9% of mobile sites rate "good" on CLS (source: <a href="https://www.corewebvitals.io/state-of-cwv/explorer/cwv/cls/all" target="_blank" rel="noopener">corewebvitals.io</a>). But that's no protection: a third-party calendar widget, a custom font, or a late-loading banner is each enough on its own to drag your site below the threshold, and cost you real conversions.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>What CLS actually measures, in plain terms</h2>
+    <p>Picture reading an article on your phone, and right as you're about to tap a button, an ad loads above it and the page jumps down - you tap something else entirely. That's exactly what CLS measures: every visible element that changes position without the user expecting it (not as a result of their own tap) counts as a "layout shift." A page's CLS score is the sum of all the significant shifts like that across the page's entire lifecycle - not just the initial load.</p>
+
+    <h2>The official threshold - and what most sites already get right</h2>
+    <p>Google defines three bands: a score up to 0.1 is "good", between 0.1 and 0.25 is "needs improvement", and above 0.25 is "poor" - all measured at the 75th percentile of real user loads, not a one-time lab test (source: <a href="https://web.dev/articles/defining-core-web-vitals-thresholds" target="_blank" rel="noopener">web.dev</a>). One important detail: shifts that happen within 500 milliseconds of the user's own click or keystroke don't count - Google distinguishes "the page responded to my tap" from "the page moved on its own."</p>
+    <p>Unlike load speed (LCP) or click responsiveness (INP), which we've covered here before and which most sites still fail, CLS is the metric most sites actually pass by default. That doesn't mean you can ignore it - it means the problem for a small business is almost always localized: one specific component wrecking an otherwise clean page.</p>
+
+    <h2>What still tanks the score for a small business site</h2>
+    <ul>
+      <li><strong>Third-party iframe widgets</strong> - exactly like the GoHighLevel calendar widget we covered before: the iframe loads its real content after the page has already painted, and without a reserved height in its container, it pushes everything below it the moment it's ready.</li>
+      <li><strong>Custom web fonts</strong> - when a custom font replaces a fallback font with different letter widths, the text "jumps" and moves everything below it. Chrome notes that font-display: swap has the exact same CLS impact as hiding text until it loads (FOIT) - both approaches cause the same layout shift once the real font replaces the temporary one (source: <a href="https://developer.chrome.com/docs/lighthouse/performance/font-display" target="_blank" rel="noopener">developer.chrome.com</a>).</li>
+      <li><strong>Images and video without defined dimensions</strong> - without width/height attributes or an aspect-ratio in the CSS, the browser doesn't know how much space to reserve before the file loads, and it compresses everything above once the image arrives.</li>
+      <li><strong>Content injected dynamically above existing content</strong> - a cookie banner, a discount message, or a trust badge that appears a few seconds after page load with no reserved slot - each one pushes everything below it further down.</li>
+    </ul>
+
+    <h2>The real business cost - not just a report number</h2>
+    <p>Google's Core Web Vitals team published an analysis of retailer Farfetch that found <span class="hl">every 0.01 reduction in CLS score was tied to an average 3.1% drop in page exit rate</span> (source: <a href="https://web.dev/case-studies/farfetch" target="_blank" rel="noopener">web.dev</a>). In a separate case, Mail.ru reported that after improving its homepage's 75th-percentile CLS score by about 60%, conversion rates in core sections rose by roughly 10% on average (source: <a href="https://web.dev/case-studies/mailru-cwv" target="_blank" rel="noopener">web.dev</a>). Neither is a controlled experiment, but the direction is consistent: every unexpected jump is one more chance for a visitor to leave right when they were about to click.</p>
+
+    <h2>What to actually do in code</h2>
+    <ol>
+      <li>Reserve space in advance for every image and iframe - with width/height attributes on the tag itself, or aspect-ratio in CSS, so the browser knows how much space to leave before the file even loads.</li>
+      <li>For third-party widgets like a calendar or chat - set a fixed minimum height on the container around it, instead of letting the iframe dictate its own height late.</li>
+      <li>For custom fonts - use font-display: optional together with a fallback font whose metrics are closely matched (size-adjust, ascent-override) so the swap doesn't move text at all.</li>
+      <li>For content that loads late (banners, trust badges, notices) - give it a fixed slot reserved in the design up front, or show it with an opacity/transform change instead of pushing existing content down.</li>
+      <li>Test real CLS continuously, not just once at launch - via PageSpeed Insights or the Performance panel in Chrome DevTools, since a small site change (a new plugin, a new banner) can reintroduce a shift that wasn't there before.</li>
+    </ol>
+
+    <div class="article-related">
+      <h2>Related Articles</h2>
+      <ul>
+      <li><a href="image-optimization-lcp-core-web-vitals.html">Image Optimization and LCP</a></li>
+      <li><a href="inp-interaction-speed-core-web-vitals.html">INP - The Click-Responsiveness Metric</a></li>
+      <li><a href="gohighlevel-calendar-widget-embed-performance.html">Embedding GoHighLevel's Booking Calendar</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>Does your site jump while loading?</h2>
+      <p>We build custom-coded websites and landing pages that pass all three Core Web Vitals - not just one of them - and handle every third-party widget embedded inside them the right way.</p>
+      <a href="/prowebs/en/#lead-form" class="btn btn--pink">
+        <span class="btn__txt">Get started</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="ltr" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">Coffee and a cookie before we start?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">We use cookies to improve your experience, remember preferences, and understand what's working. Nothing sneaky - just to make the site better.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">Sure, go for it</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">Just coffee, thanks</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cumulative Layout Shift (CLS) - רוב האתרים כבר עוברים, אז למה ווידג'טים ופונטים מפילים אתכם ממנו | May I</title>
+<meta name="description" content="88.9% מהאתרים כבר מדורגים 'טוב' ב-CLS. למה דווקא ווידג'ט לוח זמנים, פונט מותאם אישית או באנר שנטען באיחור מפילים אתכם מתחת לסף - ומה עושים בקוד כדי למנוע את זה.">
+<link rel="canonical" href="https://mayi.dev/prowebs/blog/layout-shift-cls-core-web-vitals">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/layout-shift-cls-core-web-vitals">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/layout-shift-cls-core-web-vitals">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/layout-shift-cls-core-web-vitals">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Cumulative Layout Shift (CLS) - רוב האתרים כבר עוברים את מדד היציבות הזה, ודווקא ווידג'ט לוח זמנים או פונט מותאם אישית יכולים להפיל אתכם ממנו",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/blog/layout-shift-cls-core-web-vitals"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "מה נחשב ציון CLS טוב?",
+      "acceptedAnswer": { "@type": "Answer", "text": "לפי ההגדרה הרשמית של גוגל, ציון 0.1 ומטה נחשב 'טוב', מעל 0.25 נחשב 'גרוע', והטווח שביניהם 'טעון שיפור' - נמדד באחוזון ה-75 של כל הטעינות בפועל, לא בבדיקה חד-פעמית." }
+    },
+    {
+      "@type": "Question",
+      "name": "למה דווקא ווידג'ט לוח הזמנים גורם ל-CLS, אם הוא אמור לעזור ללקוחות לקבוע תור?",
+      "acceptedAnswer": { "@type": "Answer", "text": "כי ווידג'טים חיצוניים כמו iframe של לוח זמנים טוענים את התוכן שלהם אחרי שהדף כבר מצויר, ובלי גובה שמור מראש בקונטיינר שמסביבם הם דוחפים את כל מה שמתחתיהם ברגע שהם נטענים - וזו בדיוק ההגדרה של layout shift." }
+    },
+    {
+      "@type": "Question",
+      "name": "האם שיפור CLS באמת משפיע על המרות, או שזה רק מספר טכני?",
+      "acceptedAnswer": { "@type": "Answer", "text": "לפי ניתוח של הקמעונאית Farfetch שפרסם צוות Core Web Vitals של גוגל, כל הפחתה של 0.01 בציון ה-CLS נקשרה לירידה ממוצעת של 3.1% בשיעור הנטישה מהדף - כלומר ההשפעה העסקית ממשית, לא רק תאורטית." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← כל המאמרים</a>
+    <div class="article__meta">SEO טכני <span>· 14.12.2026 · May I</span></div>
+    <h1>Cumulative Layout Shift (CLS) - רוב האתרים כבר עוברים את מדד היציבות הזה, ודווקא ווידג'ט לוח זמנים או פונט מותאם אישית יכולים להפיל אתכם ממנו</h1>
+    <p class="lead">התשובה הקצרה: CLS מודד כמה הדף "קופץ" בלי שהמשתמש ביקש - כל פעם שאלמנט נראה לעין זז בין פריים לפריים, זה נספר. לפי ההגדרה הרשמית של גוגל, ציון <span class="hl">0.1 ומטה נחשב "טוב"</span> ו-0.25 ומעלה נחשב "גרוע", נמדד באחוזון ה-75 (מקור: <a href="https://web.dev/articles/cls" target="_blank" rel="noopener">web.dev</a>). זה דווקא ה-Core Web Vital שרוב האתרים כן עוברים בברירת מחדל - מעקב של corewebvitals.io על 225,631 אתרים מנובמבר 2026 מצא ש-88.9% מהאתרים בנייד מדורגים "טוב" ב-CLS (מקור: <a href="https://www.corewebvitals.io/state-of-cwv/explorer/cwv/cls/all" target="_blank" rel="noopener">corewebvitals.io</a>). אבל זה לא מגן עליכם: ווידג'ט לוח זמנים חיצוני, פונט מותאם אישית, או באנר שנטען באיחור - כל אחד מהם מספיק כדי להפיל את האתר שלכם מתחת לסף, ולעלות לכם בהמרות אמיתיות.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>מה זה בכלל CLS, במילים פשוטות</h2>
+    <p>תחשבו על רגע שבו אתם קוראים כתבה בנייד, ובדיוק כשאתם עומדים ללחוץ על כפתור, פרסומת נטענת מעליו והדף קופץ למטה - אתם לוחצים על משהו אחר לגמרי. זה בדיוק מה ש-CLS מודד: כל אלמנט נראה לעין שמשנה מיקום בלי שהמשתמש ציפה לכך (לא כתוצאה מלחיצה שלו), נספר כ"תזוזת פריסה". ציון ה-CLS של הדף הוא הסכום של כל התזוזות המשמעותיות האלה לאורך כל חיי הדף - לא רק בטעינה הראשונית.</p>
+
+    <h2>הסף הרשמי - ומה שרוב האתרים כבר עושים נכון</h2>
+    <p>גוגל מגדירה שלוש רמות: ציון עד 0.1 הוא "טוב", בין 0.1 ל-0.25 הוא "טעון שיפור", ומעל 0.25 הוא "גרוע" - כל זה נמדד באחוזון ה-75 של הטעינות האמיתיות של משתמשים, לא בבדיקת מעבדה חד-פעמית (מקור: <a href="https://web.dev/articles/defining-core-web-vitals-thresholds" target="_blank" rel="noopener">web.dev</a>). חשוב לדעת: תזוזות שקורות בתוך 500 מילישניות אחרי שהמשתמש עצמו לחץ או הקליד לא נספרות - גוגל מבחינה בין "הדף הגיב ללחיצה שלי" לבין "הדף זז בלי שאני עשיתי כלום".</p>
+    <p>בניגוד למהירות טעינה (LCP) או לתגובתיות ללחיצה (INP), שעליהן כתבנו כאן בעבר ושרוב האתרים עדיין נכשלים בהן, CLS הוא דווקא המדד שרוב האתרים כן עוברים כברירת מחדל. זה לא אומר שאפשר להתעלם ממנו - זה אומר שהבעיה אצל עסקים קטנים כמעט תמיד נקודתית: רכיב ספציפי אחד שמשבש דף שבשאר חלקיו תקין לגמרי.</p>
+
+    <h2>מה בכל זאת גורם לציון להתרסק אצל עסק קטן</h2>
+    <ul>
+      <li><strong>ווידג'טים חיצוניים ב-iframe</strong> - בדיוק כמו ווידג'ט לוח הזמנים של GoHighLevel שכתבנו עליו בעבר: ה-iframe טוען את התוכן האמיתי שלו אחרי שהדף כבר מצויר, ובלי גובה שמור מראש הוא דוחף את כל מה שמתחתיו ברגע שהוא מוכן.</li>
+      <li><strong>פונטים מותאמים אישית</strong> - כשפונט Custom מחליף פונט גיבוי (fallback) שרוחב האותיות שלו שונה, הטקסט "קופץ" ומזיז כל מה שמתחתיו. ל-Chrome ולחלק מההגדרות (font-display: swap) יש אותה בעיה בדיוק כמו להסתרת טקסט עד לטעינה (FOIT) - שתי הגישות גורמות לאותה תזוזת פריסה כשהפונט האמיתי מחליף את הזמני (מקור: <a href="https://developer.chrome.com/docs/lighthouse/performance/font-display" target="_blank" rel="noopener">developer.chrome.com</a>).</li>
+      <li><strong>תמונות ווידאו בלי מידות מוגדרות</strong> - בלי width/height או aspect-ratio בקוד, הדפדפן לא יודע כמה מקום להשאיר לפני שהקובץ נטען, והוא דוחס את כל התוכן מעלה ברגע שהתמונה מגיעה.</li>
+      <li><strong>תוכן שמוזרק דינמית מעל תוכן קיים</strong> - באנר עוגיות, הודעת הנחה, או תג אמון שמופיע כמה שניות אחרי טעינת הדף בלי סלוט שמור - כל אחד מהם דוחף את כל מה שמתחתיו למטה.</li>
+    </ul>
+
+    <h2>המחיר העסקי בפועל - לא רק מספר בדוח</h2>
+    <p>צוות Core Web Vitals של גוגל פרסם ניתוח של הקמעונאית Farfetch שמצא ש<span class="hl">כל הפחתה של 0.01 בציון ה-CLS נקשרה לירידה ממוצעת של 3.1% בשיעור הנטישה מהדף</span> (מקור: <a href="https://web.dev/case-studies/farfetch" target="_blank" rel="noopener">web.dev</a>). במקרה אחר, Mail.ru דיווחה שאחרי שיפור של כ-60% בציון ה-CLS באחוזון ה-75 בעמוד הבית שלה, שיעורי ההמרה בחלקים מרכזיים עלו בכ-10% בממוצע (מקור: <a href="https://web.dev/case-studies/mailru-cwv" target="_blank" rel="noopener">web.dev</a>). אלה לא ניסויים מבוקרים בכל מקרה, אבל הכיוון עקבי: כל קפיצה בלתי צפויה היא עוד הזדמנות למשתמש לעזוב בדיוק ברגע שהיה אמור ללחוץ.</p>
+
+    <h2>מה בפועל עושים בקוד</h2>
+    <ol>
+      <li>שומרים מקום מראש לכל תמונה ו-iframe - עם תכונות width/height בתג עצמו, או עם aspect-ratio ב-CSS, כדי שהדפדפן יידע כמה שטח להשאיר עוד לפני שהקובץ נטען.</li>
+      <li>לווידג'טים חיצוניים כמו לוח זמנים או צ'אט - קובעים גובה מינימלי קבוע לקונטיינר שמסביב, במקום לתת ל-iframe להכתיב את הגובה שלו באיחור.</li>
+      <li>לפונטים מותאמים אישית - משתמשים ב-font-display: optional בשילוב עם פונט גיבוי שהמידות שלו מותאמות בקירוב (size-adjust, ascent-override) כדי שההחלפה לא תזיז טקסט בכלל.</li>
+      <li>תוכן שנטען באיחור (באנרים, תגי אמון, הודעות) - מקצים לו סלוט קבוע מראש בעיצוב, או מציגים אותו עם שינוי שקיפות/transform במקום לדחוף תוכן קיים.</li>
+      <li>בודקים את ה-CLS בפועל - לא רק פעם אחת בהשקה - דרך PageSpeed Insights או לוח ה-Performance בכלי הפיתוח של Chrome, כי שינוי קטן באתר (תוסף חדש, באנר חדש) יכול להחזיר תזוזה שלא הייתה שם קודם.</li>
+    </ol>
+
+    <div class="article-related">
+      <h2>מאמרים קשורים</h2>
+      <ul>
+      <li><a href="image-optimization-lcp-core-web-vitals.html">אופטימיזציית תמונות ו-LCP</a></li>
+      <li><a href="inp-interaction-speed-core-web-vitals.html">INP - מדד התגובה ללחיצה</a></li>
+      <li><a href="gohighlevel-calendar-widget-embed-performance.html">הטמעת לוח הזמנים של GoHighLevel באתר</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>האתר שלכם קופץ בטעינה?</h2>
+      <p>אנחנו בונים אתרים ודפי נחיתה בקוד מותאם אישית שעוברים את שלושת ה-Core Web Vitals - לא רק אחד מהם - ומטפלים נכון בכל ווידג'ט חיצוני שמוטמע בתוכם.</p>
+      <a href="../#lead-form" class="btn btn--pink">
+        <span class="btn__txt">מתחילים מכאן</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="rtl" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">קפה ועוגייה לפני שנתחיל?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">אנחנו משתמשים בעוגיות כדי לשפר את החוויה, לזכור העדפות ולהבין מה עובד. בלי קטנוניות - רק כדי שהאתר יהיה טוב יותר.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">יאללה, מגיע לכם</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">רק קפה, תודה</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>
