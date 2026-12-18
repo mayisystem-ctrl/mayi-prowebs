@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTTP Security Headers (CSP, HSTS) on Your Website - What They Actually Do, and Why Even Big Sites Miss Them | May I</title>
+<meta name="description" content="Security headers like CSP and HSTS decide whether foreign code can run on your site and whether the connection is really encrypted. What each one does, and why about 73% of sites - big ones included - still miss them.">
+<link rel="canonical" href="https://mayi.dev/prowebs/en/blog/security-headers-csp-hsts-guide">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/security-headers-csp-hsts-guide">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/security-headers-csp-hsts-guide">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/security-headers-csp-hsts-guide">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "HTTP Security Headers on Your Website - What CSP and HSTS Actually Do, and Why About 73% of Sites Are Still Exposed to Code Injection",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs/en" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/en/blog/security-headers-csp-hsts-guide"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do security headers affect Google ranking?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not directly - Google doesn't state CSP or HSTS as a ranking factor on their own. But HTTPS itself has been an official ranking signal since 2014, and security headers are what keeps that encrypted connection trustworthy over time and protects against breaches that can trigger a browser's 'not secure' warning - which does seriously hurt trust and traffic." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add a CSP without breaking my existing site?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes - the safe way is to start with Content-Security-Policy-Report-Only, which only reports what would have been blocked without actually blocking anything. After a few days of monitoring, you see exactly which script and style sources the site actually needs, and only then switch to enforcement mode." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does WordPress support security headers as well as custom code does?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Partially, and it depends entirely on the plugin and the host. On WordPress you usually need a dedicated security plugin or access to server settings to add CSP and HSTS, and plugins sometimes conflict with each other. On custom code running on modern infrastructure, the headers live in one visible configuration file that sits in version control alongside the rest of the code." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← All Articles</a>
+    <div class="article__meta">Technical SEO <span>· Dec 18, 2026 · May I</span></div>
+    <h1>HTTP Security Headers on Your Website - What CSP and HSTS Actually Do, and Why About 73% of Sites Are Still Exposed to Code Injection</h1>
+    <p class="lead">Short answer: security headers like Content-Security-Policy (CSP) and Strict-Transport-Security (HSTS) are instructions your server sends to the browser on every page load, deciding which scripts are allowed to run and from which domains, and forcing an encrypted connection even if someone types the address without https://. Most sites on the web simply don't have this protection. The 2026 Security Headers Study by AppSecSanta, which scanned the top 10,000 websites worldwide, found that only 27.3% had a CSP configured and 51.7% had HSTS - meaning roughly 73% of sites are exposed to code injection (XSS) that can steal lead-form data or hijack a user session (source: <a href="https://appsecsanta.com/research/security-headers-study-2026" target="_blank" rel="noopener">appsecsanta.com</a>). On a custom-coded site, where you control the server's responses outright, there's no good reason to go without this protection.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>What security headers actually are, and why this isn't just a dev detail</h2>
+    <p>Every time a browser loads a page, the server sends back an HTML file - but also a set of HTTP headers the browser reads before it renders anything at all. Some of those headers are security instructions: they tell the browser which domains scripts may load from, whether the page may be embedded in an iframe on another site, and whether to always require an encrypted connection. Without them, the browser falls back to its open-by-default behavior - and that default is exactly what lets the most common attacks on the web work.</p>
+
+    <h2>Content-Security-Policy (CSP) - what stops foreign code from running on your page</h2>
+    <p>CSP is arguably the most important header on this list, and also the most complex to configure - which may be exactly why it's the most neglected. <span class="hl">CSP explicitly tells the browser which sources are allowed to load a script, a stylesheet, or an image</span>, so that even if an attacker manages to inject code through an input field or a poorly sanitized response, the browser simply refuses to execute it. AppSecSanta's 2026 study of the top 10,000 websites found that only 27.3% of them had any CSP configured at all (source: <a href="https://appsecsanta.com/research/security-headers-study-2026" target="_blank" rel="noopener">appsecsanta.com</a>) - meaning most sites, large and well-known ones included, leave this door wide open.</p>
+
+    <h2>HSTS - forces HTTPS, but usually without the full protection</h2>
+    <p>Strict-Transport-Security tells the browser: even if someone typed the address without https://, or clicked an old link pointing to the unencrypted version, never connect to this server over an open connection at all - always HTTPS. That closes a real attack window called SSL stripping, mostly on public Wi-Fi networks. The problem is partial configuration: Report URI's "10 Years of Web Security" report, which scanned over 800,000 sites, found that only 49.8% of the sites that did configure HSTS also added the includeSubDomains flag - the one that extends the protection to every subdomain, including the www, the member area, or the API subdomain most sites actually run (source: <a href="https://scotthelme.co.uk/top-1-million-analysis-june-2026-ten-years-of-web-security/" target="_blank" rel="noopener">scotthelme.co.uk</a>). So even a site that did "do its homework" usually only did half of it.</p>
+
+    <h2>X-Frame-Options and frame-ancestors - the clickjacking protection that's actually declining</h2>
+    <p>Clickjacking is a simple trick: an attacker loads your site inside a transparent iframe on top of another page, and tricks a visitor into clicking a real button on your site - like submitting a form or confirming an action - without knowing it's even there. X-Frame-Options, and the more modern frame-ancestors directive in CSP, block exactly that. Per tracking by the SANS Internet Storm Center, coverage of this protection among the top 1,000 domains actually dropped - from 27.1% in 2023 to 23.1% in 2026 (source: <a href="https://isc.sans.edu/diary/How+has+use+of+framing+protection+security+headers+changed+in+the+past+3+years/33068/" target="_blank" rel="noopener">isc.sans.edu</a>). This isn't a protection that other upgrades pull in automatically - it needs explicit configuration, and if nobody's watching it, it quietly disappears.</p>
+
+    <h2>Why this matters specifically for your lead form and your CRM account</h2>
+    <p><span class="hl">The lead form on your website isn't just another design element - it's the pipe a real customer's name, phone number, and email flow through</span> before they land in GoHighLevel. A missing security header is exactly what lets an attacker inject a malicious script into a page that contains that form - a script that can steal what the customer types before it's even sent to the server, without you or the customer noticing. This isn't theoretical - it's the core reason CSP exists in the first place.</p>
+
+    <h2>Why custom code gives you control a builder usually doesn't</h2>
+    <p>On a drag-and-drop builder or WordPress, configuring security headers usually depends on your host, a plugin, or CDN settings you may not even have access to - and sometimes the plugin that adds a CSP conflicts with another plugin loading an external script. On a custom-coded site running on infrastructure like Vercel or Netlify, the headers live in one visible configuration file that gets reviewed before it ever goes live - no guessing what some other plugin is doing in the background.</p>
+
+    <h2>What to actually configure - without breaking the site</h2>
+    <p>The right rollout is gradual, not all-or-nothing:</p>
+    <ol>
+      <li>Start with <strong>Content-Security-Policy-Report-Only</strong> - a version that only reports violations without blocking anything, so you can see what the site actually loads before you lock it down.</li>
+      <li>Configure <strong>Strict-Transport-Security</strong> with a short max-age at first, then raise it gradually to 31536000 (one year) with includeSubDomains once you've confirmed every subdomain supports HTTPS.</li>
+      <li>Add <strong>X-Content-Type-Options: nosniff</strong> and <strong>Referrer-Policy: strict-origin-when-cross-origin</strong> - both almost never break anything and add protection immediately.</li>
+      <li>Finish with <strong>frame-ancestors</strong> or X-Frame-Options, and a <strong>Permissions-Policy</strong> that turns off camera, microphone, and location access the site doesn't actually need.</li>
+    </ol>
+    <p>Test the result with a free tool like securityheaders.com before and after - the difference in score is usually immediately obvious.</p>
+
+    <div class="article-related">
+      <h2>Related Articles</h2>
+      <ul>
+      <li><a href="wordpress-vs-custom-code-security.html">WordPress vs. Custom Code - Maintenance & Security Cost</a></li>
+      <li><a href="trust-signals-website-conversion.html">Trust Signals on a Business Website</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>Not sure if your site is protected?</h2>
+      <p>We build custom-coded websites with security headers configured correctly from day one - not bolted on as an afterthought plugin.</p>
+      <a href="/prowebs/en/#lead-form" class="btn btn--pink">
+        <span class="btn__txt">Get started</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="ltr" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">Coffee and a cookie before we start?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">We use cookies to improve your experience, remember preferences, and understand what's working. Nothing sneaky - just to make the site better.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">Sure, go for it</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">Just coffee, thanks</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>

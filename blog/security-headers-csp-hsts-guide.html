@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כותרות אבטחה HTTP (CSP, HSTS) באתר שלכם - מה הן עושות בפועל, ולמה גם אתרים גדולים מפספסים אותן | May I</title>
+<meta name="description" content="כותרות אבטחה כמו CSP ו-HSTS קובעות אם קוד זר יכול לרוץ באתר שלכם ואם החיבור באמת מוצפן. מה כל כותרת עושה בפועל, ולמה כ-73% מהאתרים - גם הגדולים - מפספסים אותן.">
+<link rel="canonical" href="https://mayi.dev/prowebs/blog/security-headers-csp-hsts-guide">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/security-headers-csp-hsts-guide">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/security-headers-csp-hsts-guide">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/security-headers-csp-hsts-guide">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "כותרות אבטחה HTTP בדף שלכם - מה CSP ו-HSTS עושות בפועל, ולמה כ-73% מהאתרים עדיין חשופים להזרקת קוד",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/blog/security-headers-csp-hsts-guide"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "האם כותרות אבטחה משפיעות על דירוג בגוגל?",
+      "acceptedAnswer": { "@type": "Answer", "text": "לא באופן ישיר - גוגל לא מצהירה על CSP או HSTS כגורם דירוג בפני עצמו. אבל HTTPS עצמו הוא גורם דירוג רשמי מאז 2014, וכותרות האבטחה הן מה ששומר על החיבור המוצפן הזה אמין לאורך זמן ומגן מפרצות שיכולות להוביל לאזהרת 'אתר לא בטוח' בדפדפן - וזו כן פוגעת קשות באמון ובתנועה." }
+    },
+    {
+      "@type": "Question",
+      "name": "אפשר להוסיף CSP בלי לשבור את האתר הקיים?",
+      "acceptedAnswer": { "@type": "Answer", "text": "כן - הדרך הבטוחה היא להתחיל במצב Content-Security-Policy-Report-Only, שרק מדווח על מה שהיה נחסם בלי לחסום בפועל. אחרי כמה ימים של בדיקה רואים בדיוק אילו מקורות סקריפט וסגנון האתר באמת צריך, ורק אז עוברים למצב אכיפה." }
+    },
+    {
+      "@type": "Question",
+      "name": "וורדפרס תומך בכותרות אבטחה כמו קוד מותאם אישית?",
+      "acceptedAnswer": { "@type": "Answer", "text": "חלקית, ובתלות מוחלטת בתוסף ובאחסון. בוורדפרס בדרך כלל צריך תוסף אבטחה ייעודי או גישה להגדרות השרת כדי להוסיף CSP ו-HSTS, ותוספים לפעמים מתנגשים זה בזה. בקוד מותאם אישית שרץ על תשתית מודרנית, הכותרות מוגדרות בקובץ קונפיגורציה אחד גלוי שנמצא בבקרת גרסאות יחד עם שאר הקוד." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← כל המאמרים</a>
+    <div class="article__meta">SEO טכני <span>· 18.12.2026 · May I</span></div>
+    <h1>כותרות אבטחה HTTP בדף שלכם - מה CSP ו-HSTS עושות בפועל, ולמה כ-73% מהאתרים עדיין חשופים להזרקת קוד</h1>
+    <p class="lead">התשובה הישירה: כותרות אבטחה HTTP כמו Content-Security-Policy (CSP) ו-Strict-Transport-Security (HSTS) הן הוראות שהשרת שלכם שולח לדפדפן בכל טעינת דף, שקובעות אילו סקריפטים מותר להריץ באתר ומאיזה דומיינים, ומכריחות חיבור מוצפן גם כשמישהו מקליד כתובת בלי https://. ברוב האתרים ברשת ההגנה הזו פשוט חסרה. מחקר Security Headers Study 2026 של AppSecSanta, שסרק את 10,000 האתרים המובילים בעולם, מצא שרק 27.3% הגדירו CSP ו-51.7% הגדירו HSTS - כלומר רוב האתרים, בסביבות 73%, חשופים להזרקת קוד (XSS) שיכולה לגנוב נתוני טופס ליד או לחטוף הפעלת משתמש (מקור: <a href="https://appsecsanta.com/research/security-headers-study-2026" target="_blank" rel="noopener">appsecsanta.com</a>). באתר שבנוי בקוד מותאם אישית, עם שליטה מלאה על תגובות השרת, אין סיבה טובה להישאר בלי ההגנה הזו.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>מה זה בכלל כותרות אבטחה, ולמה זה לא רק עניין טכני</h2>
+    <p>כל פעם שהדפדפן טוען דף, השרת שולח יחד איתו קובץ HTML - אבל גם שורה של כותרות HTTP שהדפדפן קורא לפני שהוא בכלל מרנדר משהו. חלק מהכותרות האלה הן הוראות אבטחה: הן אומרות לדפדפן מאיזה דומיינים מותר לטעון סקריפטים, האם מותר להטמיע את הדף בתוך iframe באתר אחר, והאם לדרוש חיבור מוצפן תמיד. בלי הכותרות האלה, הדפדפן פועל לפי ברירת המחדל הפתוחה שלו - וברירת המחדל הזו היא בדיוק מה שמאפשר למתקפות הנפוצות ביותר ברשת לעבוד.</p>
+
+    <h2>Content-Security-Policy (CSP) - מה שמונע מקוד זר לרוץ בדף שלכם</h2>
+    <p>CSP היא ככל הנראה הכותרת החשובה ביותר ברשימה, וגם המורכבת ביותר להגדרה - ואולי בגלל זה היא גם הכי מוזנחת. <span class="hl">CSP אומרת לדפדפן במפורש מאיזה מקורות מותר לטעון סקריפט, עיצוב או תמונה</span>, כך שגם אם תוקף מצליח להזריק קוד לשדה קלט או לתגובה לא מסוננת כראוי, הדפדפן פשוט יסרב להריץ אותו. מחקר AppSecSanta 2026 על 10,000 האתרים המובילים בעולם מצא שרק 27.3% מהם הגדירו CSP כלשהו (מקור: <a href="https://appsecsanta.com/research/security-headers-study-2026" target="_blank" rel="noopener">appsecsanta.com</a>) - כלומר רוב האתרים, כולל אתרים גדולים ומוכרים, משאירים את הדלת הזו פתוחה לרווחה.</p>
+
+    <h2>HSTS - מכריח HTTPS, אבל ברוב המקרים בלי ההגנה המלאה</h2>
+    <p>Strict-Transport-Security אומרת לדפדפן: גם אם מישהו הקליד את הכתובת בלי https://, או לחץ על קישור ישן שמפנה לגרסה הלא מוצפנת, אל תתחבר לשרת דרך חיבור פתוח בכלל - תמיד HTTPS. זה סוגר חלון התקפה אמיתי שנקרא SSL stripping, בעיקר ברשתות Wi-Fi ציבוריות. הבעיה היא בהגדרה החלקית: דו"ח Report URI "10 Years of Web Security" שבדק מעל 800,000 אתרים מצא שרק 49.8% מהאתרים שכן הגדירו HSTS הוסיפו גם את הדגל includeSubDomains - שמרחיב את ההגנה לכל תת-דומיין, כולל לרוב ה-www, האזור האישי או תת-הדומיין של ה-API (מקור: <a href="https://scotthelme.co.uk/top-1-million-analysis-june-2026-ten-years-of-web-security/" target="_blank" rel="noopener">scotthelme.co.uk</a>). כלומר גם אתר שכן "עשה שיעורי בית" ברוב המקרים עשה אותם רק חצי.</p>
+
+    <h2>X-Frame-Options ו-frame-ancestors - ההגנה מפני Clickjacking שדווקא נחלשת</h2>
+    <p>Clickjacking הוא תרגיל פשוט: תוקף טוען את האתר שלכם בתוך iframe שקוף מעל דף אחר, וגורם לגולש ללחוץ על כפתור אמיתי באתר שלכם - למשל שליחת טופס או אישור פעולה - בלי לדעת שהוא בכלל שם. X-Frame-Options וההוראה המודרנית יותר frame-ancestors ב-CSP חוסמות את זה. לפי מעקב של SANS Internet Storm Center, הכיסוי של ההגנה הזו בקרב 1,000 הדומיינים המובילים דווקא ירד - מ-27.1% ב-2023 ל-23.1% ב-2026 (מקור: <a href="https://isc.sans.edu/diary/How+has+use+of+framing+protection+security+headers+changed+in+the+past+3+years/33068/" target="_blank" rel="noopener">isc.sans.edu</a>). זו לא הגנה שמוגדרת אוטומטית יחד עם שדרוגים אחרים - היא דורשת הגדרה מפורשת, ואם אף אחד לא שם לב, היא פשוט נעלמת.</p>
+
+    <h2>למה זה קריטי דווקא לטופס הליד ולחשבון ה-CRM שלכם</h2>
+    <p><span class="hl">טופס הליד באתר שלכם הוא לא עוד אלמנט עיצובי - הוא הצינור שדרכו עובר שם, טלפון ומייל של לקוח אמיתי</span> לפני שהם נוחתים ב-GoHighLevel. כותרת אבטחה חסרה היא בדיוק מה שמאפשר להזריק סקריפט זדוני לדף שמכיל טופס כזה - סקריפט שיכול לגנוב את מה שהלקוח מקליד לפני שהוא בכלל נשלח לשרת, בלי שאתם או הלקוח תשימו לב. זו לא תאוריה - זו הסיבה המרכזית ש-CSP קיימת מלכתחילה.</p>
+
+    <h2>למה קוד מותאם אישית נותן כאן שליטה שבילדר לא תמיד נותן</h2>
+    <p>בבילדר מוכן או בוורדפרס, הגדרת כותרות אבטחה בדרך כלל תלויה באחסון, בתוסף או בהגדרות CDN שלא תמיד חשופות לכם בכלל - ולפעמים התוסף שמוסיף CSP מתנגש עם תוסף אחר שטוען סקריפט חיצוני. באתר בקוד מותאם אישית שרץ על תשתית כמו Vercel או Netlify, הגדרת הכותרות היא קובץ קונפיגורציה אחד, גלוי, שנבדק לפני עלייה לאוויר - בלי לנחש מה תוסף אחר עושה ברקע.</p>
+
+    <h2>מה בפועל מגדירים - בלי להפיל את האתר</h2>
+    <p>ההגדרה הנכונה היא הדרגתית, לא הכל-או-כלום:</p>
+    <ol>
+      <li>מתחילים מ-<strong>Content-Security-Policy-Report-Only</strong> - גרסה שרק מדווחת על הפרות בלי לחסום כלום, כדי לראות מה בכלל נטען באתר לפני שסוגרים אותו.</li>
+      <li>מגדירים <strong>Strict-Transport-Security</strong> עם max-age קצר בהתחלה, ומעלים בהדרגה ל-31536000 (שנה) עם includeSubDomains ברגע שמוודאים שכל תת-הדומיין תומך ב-HTTPS.</li>
+      <li>מוסיפים <strong>X-Content-Type-Options: nosniff</strong> ו-<strong>Referrer-Policy: strict-origin-when-cross-origin</strong> - שתיהן כמעט לעולם לא שוברות כלום ומוסיפות הגנה מיידית.</li>
+      <li>סוגרים עם <strong>frame-ancestors</strong> או X-Frame-Options, ו-<strong>Permissions-Policy</strong> שמכבה גישה למצלמה, מיקרופון ומיקום שהאתר לא באמת צריך.</li>
+    </ol>
+    <p>בודקים את התוצאה בכלי חינמי כמו securityheaders.com לפני ואחרי - ההבדל בציון בדרך כלל ניכר מיד.</p>
+
+    <div class="article-related">
+      <h2>מאמרים קשורים</h2>
+      <ul>
+      <li><a href="wordpress-vs-custom-code-security.html">וורדפרס מול קוד מותאם אישית - עלות האחזקה והאבטחה</a></li>
+      <li><a href="trust-signals-website-conversion.html">סימני אמון באתר עסקי</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>לא בטוחים אם האתר שלכם מוגן?</h2>
+      <p>אנחנו בונים אתרים בקוד מותאם אישית עם כותרות אבטחה מוגדרות נכון מהיום הראשון - לא כתוסף שמתווסף בדיעבד.</p>
+      <a href="../#lead-form" class="btn btn--pink">
+        <span class="btn__txt">מתחילים מכאן</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="rtl" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">קפה ועוגייה לפני שנתחיל?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">אנחנו משתמשים בעוגיות כדי לשפר את החוויה, לזכור העדפות ולהבין מה עובד. בלי קטנוניות - רק כדי שהאתר יהיה טוב יותר.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">יאללה, מגיע לכם</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">רק קפה, תודה</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>
