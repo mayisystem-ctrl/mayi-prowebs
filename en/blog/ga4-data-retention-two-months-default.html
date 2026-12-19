@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GA4 Data Retention - Why the Default Is Just Two Months, and What It Costs You When You Try to Compare Year Over Year | May I</title>
+<meta name="description" content="A new GA4 account keeps Explorations data for just two months by default, not 14 - and the setting shows up nowhere during setup. What actually gets deleted, what doesn't, and how to not find out too late.">
+<link rel="canonical" href="https://mayi.dev/prowebs/en/blog/ga4-data-retention-two-months-default">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/ga4-data-retention-two-months-default">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/ga4-data-retention-two-months-default">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/ga4-data-retention-two-months-default">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "GA4 Data Retention - Why the Default Is Just Two Months, and What It Costs You When You Try to Compare Year Over Year",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs/en" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/en/blog/ga4-data-retention-two-months-default"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does changing the retention setting to 14 months restore data that was already deleted?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The change only applies going forward from the moment you save it. Explorations data that already fell outside the previous retention window doesn't come back, even if you extend the period right after." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which GA4 reports are affected by the retention setting, and which aren't?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Per Google, the setting only affects Explorations reports and funnel reports. Standard aggregated reports - such as Acquisition, Engagement, and Monetization - are not affected by the retention setting." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I find and change the retention setting in GA4?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In the Admin menu, under Data Settings, then Data Retention. There you choose between the only two options available on a standard account - two months or 14 months." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← All Articles</a>
+    <div class="article__meta">Automation <span>· Dec 16, 2026 · May I</span></div>
+    <h1>GA4 Data Retention - Why the Default Is Just Two Months, and What It Costs You When You Try to Compare Year Over Year</h1>
+    <p class="lead">Short answer: in GA4, the data retention setting for Explorations and funnel reports offers only two options - two months or 14 months - and new accounts tend to start on the shorter default, two months (source: <a href="https://support.google.com/analytics/answer/7667196" target="_blank" rel="noopener">support.google.com</a>). <span class="hl">The setting doesn't affect standard aggregated reports</span> (Acquisition, Engagement, Monetization), which stay available - but it does quietly erase the raw data that free-form analysis depends on, exactly what you'd need to compare year over year, build a custom audience, or figure out where a specific lead came from a few months back.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>Why this happens with no warning in sight</h2>
+    <p>The retention setting sits deep inside the Admin menu, under Data Settings, then Data Retention - it doesn't show up anywhere during initial setup, and no report warns you the data is about to be deleted. A small business that installs GA4 and never touches this setting on day one simply doesn't know the clock is already running.</p>
+
+    <h2>What's actually affected - and what isn't</h2>
+    <p>Google defines this clearly: the retention setting only affects <span class="hl">Explorations reports and funnel reports</span> - meaning free-form analysis, custom audience comparisons, and detailed conversion paths. Standard aggregated reports (Acquisition, Engagement, Monetization) keep working regardless of this setting (source: <a href="https://support.google.com/analytics/answer/7667196" target="_blank" rel="noopener">support.google.com</a>). In other words - not all of GA4 "disappears" after two months, but exactly the tool that's most useful for a specific question ("which leads came from campaign X six months ago, and which of them closed") stops answering questions that fall outside the window.</p>
+
+    <h2>Why this matters especially if you run GA4 alongside GoHighLevel</h2>
+    <p>Businesses connecting GA4 to GoHighLevel to track a lead from its source all the way to a closed deal - exactly the process we described in our article on <a href="conversion-tracking-ga4-meta-capi-ghl.html">conversion tracking with GA4, Meta CAPI, and GoHighLevel</a> - rely on Explorations to connect a marketing channel to lead quality over time. If the data disappears after two months, you can't compare seasonality year over year, and you can't go back when a client asks "where did our best leads come from last quarter."</p>
+
+    <h2>What to actually do</h2>
+    <ol>
+      <li>Go to Admin → Data Settings → Data Retention, and change it to 14 months - the longest option available on a standard account.</li>
+      <li>Do this as early as possible - the change isn't retroactive, and it doesn't restore data that already fell outside the previous window.</li>
+      <li>If you need retention longer than a year, export raw data to BigQuery (there's a free usage tier) - GA4 doesn't impose a retention cap there.</li>
+      <li>Rely on the standard aggregated reports for general historical comparisons, and keep Explorations for analysis within the 14-month window.</li>
+    </ol>
+
+    <h2>A common mistake - assuming the setting change "fixes" the past</h2>
+    <p>The most common mistake: discovering the problem after a year of running on the default, switching the setting to 14 months, and expecting the historical data to come back. It won't. Once the retention window has passed, that raw data is permanently deleted - the change only protects what happens from that point forward.</p>
+
+    <div class="article-related">
+      <h2>Related Articles</h2>
+      <ul>
+      <li><a href="conversion-tracking-ga4-meta-capi-ghl.html">Conversion Tracking with GA4, Meta CAPI, and GoHighLevel</a></li>
+      <li><a href="ga4-ai-referral-traffic-tracking.html">Tracking ChatGPT and Perplexity Traffic in GA4</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>Not sure if your GA4 is set up right?</h2>
+      <p>We connect GA4, Meta CAPI, and GoHighLevel as one system that doesn't quietly lose data - including the basic settings most setups skip.</p>
+      <a href="/prowebs/en/#lead-form" class="btn btn--pink">
+        <span class="btn__txt">Get started</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="ltr" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">Coffee and a cookie before we start?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">We use cookies to improve your experience, remember preferences, and understand what's working. Nothing sneaky - just to make the site better.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">Sure, go for it</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">Just coffee, thanks</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>
