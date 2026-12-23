@@ -1,19 +1,9 @@
 <!-- ============================================================
      תוסף נגישות — Sienna Accessibility Widget (קוד פתוח, MIT)
      מתארח אצל May i (mayi.dev) — לא תלוי בחשבון או מפתח רישיון.
-     הדביקי את שתי השורות האלה לפני סגירת </body>, באתר עצמו או
+     הדביקי את השורה הזו לפני סגירת </body>, באתר עצמו או
      בתיבת "Site-wide tracking code" ב-GoHighLevel.
+     הכחול שבתוסף הוא ברירת המחדל שלו. אם רוצים צבע מותג אחר,
+     אפשר להוסיף script שני שמגדיר --asw-primary (שאלי אותי איך).
      ============================================================ -->
 <script src="https://mayi.dev/prowebs/vendor/sienna-accessibility/sienna-accessibility.umd.js" data-position="top-left" defer></script>
-<script>
-  (function () {
-    var BRAND_COLOR = '#ff007f'; /* שני/י לצבע המותג של כל אתר */
-    function paint() {
-      document.querySelectorAll('.asw-widget, .asw-menu').forEach(function (el) {
-        el.style.setProperty('--asw-primary', BRAND_COLOR, 'important');
-      });
-    }
-    new MutationObserver(paint).observe(document.documentElement, { childList: true, subtree: true });
-    paint();
-  })();
-</script>
