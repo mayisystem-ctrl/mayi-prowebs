@@ -914,6 +914,12 @@ body { font-size: calc(1em * var(--a11y-font-scale)); }
 }
 #a11y-toggle:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
 
+/* loader phase: green (matches the loading UI), turns brand-pink when the page lands */
+body.loading #a11y-toggle { background: var(--green); }
+body.loading #a11y-toggle:hover,
+body.loading #a11y-toggle[aria-expanded="true"] { box-shadow: 0 8px 26px -6px var(--green); }
+body.loading #a11y-toggle:focus-visible { outline-color: var(--green); }
+
 #a11y-panel {
   position: fixed;
   top: 68px;
@@ -931,10 +937,10 @@ body { font-size: calc(1em * var(--a11y-font-scale)); }
 .a11y-panel__head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   margin-bottom: 4px;
 }
+.a11y-panel__head h2 { flex: 1; }
 #a11y-panel h2 {
   font-family: var(--font-display);
   font-size: 16px;
