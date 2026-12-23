@@ -569,39 +569,6 @@ body.page-flash { opacity: 0; }
   .hero__menu { top: 56px; }
 }
 
-/* ---- custom accessibility button (replaces UserWay's locked gold icon) ----
-   color follows the active section: green on the loading screen, pink on hero.
-   set data-accent="green|pink|mustard" on any <section> to extend. */
-:root { --a11y-accent: var(--pink); --a11y-ink: #fff; }
-:root[data-accent="green"]   { --a11y-accent: var(--green);   --a11y-ink: var(--green-ink); }
-:root[data-accent="pink"]    { --a11y-accent: var(--pink);    --a11y-ink: #fff; }
-:root[data-accent="mustard"] { --a11y-accent: var(--mustard); --a11y-ink: #14140a; }
-
-.a11y-fab {
-  position: fixed;
-  top: 14px;
-  inset-inline-end: 16px;
-  z-index: 2147483647;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  background: var(--a11y-accent);
-  box-shadow: 0 6px 22px -8px rgba(0, 0, 0, .55);
-  transition: background .35s var(--ease), transform .2s var(--ease), box-shadow .3s var(--ease);
-}
-.a11y-fab:hover { transform: scale(1.07); box-shadow: 0 8px 26px -6px var(--a11y-accent); }
-.a11y-fab:focus-visible { outline: 3px solid var(--a11y-accent); outline-offset: 3px; }
-.a11y-fab svg { width: 26px; height: 26px; fill: var(--a11y-ink); }
-@media (prefers-reduced-motion: reduce) { .a11y-fab { transition: background .35s linear; } }
-
-/* hide UserWay's own launcher everywhere (we drive our own fab); JS hide misses on mobile */
-#userwayAccessibilityIcon { display: none !important; }
-
 /* when the pink splash is on the pink accent word, flip the whole word white
    (JS toggles .lit when a live blob overlaps it) so it stays readable */
 #hero-title .hl-pink.lit,
@@ -755,9 +722,6 @@ html.lenis, html.lenis body { height: auto; }
   }
   .hero__title .hl-pink { white-space: normal; }
 }
-/* accessibility launcher (UserWay) — 10% smaller */
-.a11y-fab,
-.uwy .uai { transform: scale(.9) !important; transform-origin: center !important; }
 
 /* ============================================================
    FLOATING WHATSAPP (kadabra-style: bare pink icon + "היוש")
@@ -918,4 +882,100 @@ body.loading .wa-float__text { color: var(--green); }
 .fsoc--ig:hover { --c: var(--pink); }
 .fsoc--fb:hover { --c: var(--green); }
 .fsoc--tt:hover { --c: var(--mustard); }
+
+/* ============================================================
+   ACCESSIBILITY WIDGET — self-hosted, no third-party account
+   ============================================================ */
+html { --a11y-font-scale: 1; }
+body { font-size: calc(1em * var(--a11y-font-scale)); }
+
+#a11y-toggle {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  z-index: 2147483000;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-2);
+  background: var(--bg-2);
+  color: var(--pink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 20px -6px rgba(0,0,0,.5);
+  transition: transform .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+#a11y-toggle:hover,
+#a11y-toggle[aria-expanded="true"] {
+  transform: translateY(-2px);
+  border-color: var(--pink);
+  box-shadow: 0 0 22px -6px var(--pink);
+}
+
+#a11y-panel {
+  position: fixed;
+  bottom: 84px;
+  left: 22px;
+  z-index: 2147483000;
+  width: min(280px, calc(100vw - 44px));
+  background: color-mix(in oklab, var(--bg-2) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line-2);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#a11y-panel h2 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+#a11y-panel button {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink-2);
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: right;
+  cursor: pointer;
+  transition: color var(--dur), border-color var(--dur), background var(--dur);
+}
+#a11y-panel button:hover { color: var(--ink); border-color: var(--line-2); }
+#a11y-panel button[aria-pressed="true"] { color: var(--pink); border-color: var(--pink); }
+#a11y-panel a {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--mut);
+  opacity: .8;
+  text-align: center;
+  margin-top: 4px;
+}
+#a11y-panel a:hover { opacity: 1; color: var(--pink); }
+
+@media (max-width: 640px) {
+  #a11y-toggle { bottom: 16px; left: 16px; width: 46px; height: 46px; }
+  #a11y-panel { bottom: 72px; left: 16px; }
+}
+
+/* preference effects */
+html.a11y-contrast body { background: #000; color: #fff; }
+html.a11y-contrast :is(p, span, li, a, h1, h2, h3, h4, label) { color: #fff !important; }
+html.a11y-contrast { --line: #fff; --line-2: #fff; }
+
+html.a11y-underline a { text-decoration: underline !important; text-underline-offset: 3px; }
+
+html.a11y-readable body { font-family: Arial, Helvetica, sans-serif !important; letter-spacing: .01em; }
+
+html.a11y-pause-anim *,
+html.a11y-pause-anim *::before,
+html.a11y-pause-anim *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
 .fsoc--in:hover { --c: var(--pink); }
