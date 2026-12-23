@@ -930,10 +930,10 @@ body.loading #a11y-toggle:focus-visible { outline-color: var(--green); }
   backdrop-filter: blur(12px);
   border: 1px solid var(--line-2);
   padding: 18px;
-  display: flex;
   flex-direction: column;
   gap: 8px;
 }
+#a11y-panel:not([hidden]) { display: flex; }
 .a11y-panel__head {
   display: flex;
   align-items: center;
