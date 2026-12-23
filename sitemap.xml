@@ -16,6 +16,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://mayi.dev/prowebs/blog/ai-overviews-zero-click-search</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mayi.dev/prowebs/en/blog/ai-overviews-zero-click-search</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mayi.dev/prowebs/blog/security-headers-csp-hsts-guide</loc>
     <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
