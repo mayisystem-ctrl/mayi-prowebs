@@ -948,7 +948,7 @@ body.loading #a11y-toggle:focus-visible { outline-color: var(--green); }
   color: var(--ink);
   margin: 0;
 }
-.a11y-panel__close {
+#a11y-panel .a11y-panel__close {
   width: 28px;
   height: 28px;
   padding: 0;
@@ -958,12 +958,13 @@ body.loading #a11y-toggle:focus-visible { outline-color: var(--green); }
   border-radius: 50%;
   display: grid;
   place-items: center;
+  text-align: center;
   font-size: 14px;
   line-height: 1;
   cursor: pointer;
   transition: color var(--dur), border-color var(--dur);
 }
-.a11y-panel__close:hover { color: var(--ink); border-color: var(--pink); }
+#a11y-panel .a11y-panel__close:hover { color: var(--ink); border-color: var(--pink); }
 #a11y-panel button {
   font-family: var(--font-body);
   font-size: 14px;
