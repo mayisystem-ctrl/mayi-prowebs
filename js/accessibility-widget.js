@@ -40,7 +40,10 @@
     panel.setAttribute('aria-label', 'הגדרות נגישות');
     panel.hidden = true;
     panel.innerHTML = `
-      <h2>נגישות</h2>
+      <div class="a11y-panel__head">
+        <h2>נגישות</h2>
+        <button type="button" class="a11y-panel__close" data-action="close" aria-label="סגירה">✕</button>
+      </div>
       <button type="button" data-action="font-inc">הגדלת טקסט</button>
       <button type="button" data-action="font-dec">הקטנת טקסט</button>
       <button type="button" data-action="contrast" aria-pressed="${prefs.contrast}">ניגודיות גבוהה</button>
@@ -114,6 +117,11 @@
           setPressed('readable', false);
           setPressed('pause-anim', false);
           break;
+        case 'close':
+          panel.hidden = true;
+          btn.setAttribute('aria-expanded', 'false');
+          btn.focus();
+          return;
       }
       apply();
     });
