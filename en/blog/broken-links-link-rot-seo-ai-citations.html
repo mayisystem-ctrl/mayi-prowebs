@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Broken Links & Link Rot on Your Website - The SEO, Conversion, and AI Citation Cost | May I</title>
+<meta name="description" content="A Pew Research study found about 38% of webpages that existed in 2013 are gone today. How broken links on your website hurt SEO, conversions, and GEO/AEO - and how to catch and fix them.">
+<link rel="canonical" href="https://mayi.dev/prowebs/en/blog/broken-links-link-rot-seo-ai-citations">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/broken-links-link-rot-seo-ai-citations">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/broken-links-link-rot-seo-ai-citations">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/broken-links-link-rot-seo-ai-citations">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Broken Links and Link Rot on Your Website - What It Costs You in SEO, Conversions, and AI Citations",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs/en" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/en/blog/broken-links-link-rot-seo-ai-citations"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What exactly is link rot?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Link rot is when links that used to work - internal links on your own site, or outbound links to other sites you cited - stop leading to real content, because the page was deleted, its URL changed, or the whole site went down. It isn't a one-time glitch but an ongoing process: the older content gets, the more of its links break." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a broken link hurt my Google ranking?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A single broken link usually doesn't drop your ranking by itself. The real problem is how you handle it: blanket-redirecting every deleted page to your homepage is treated by Google as a soft 404 and hurts how your real content gets indexed. The right approach is a 301 to an equivalent page when one exists, or a genuine 404/410 when it doesn't." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check if my website has broken links?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Google Search Console's Pages report, under Not Found (404), shows which URLs on your site are actually returning errors. Alongside that, run a crawl tool (like Screaming Frog) that also checks outbound links - including the sources you cited in your content - and re-check them every few months, since external sites disappear too." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← All Articles</a>
+    <div class="article__meta">Technical SEO <span>· Dec 28, 2026 · May I</span></div>
+    <h1>Broken Links and Link Rot on Your Website - What It Costs You in SEO, Conversions, and AI Citations</h1>
+    <p class="lead">A broken link on your website isn't just embarrassing - it erases a whole page from Google's ability to rank it and an AI engine's ability to cite it, and takes down every internal or external link that pointed there with it. A 2024 Pew Research study found that about 25% of all webpages that existed on the web between 2013 and 2023 are no longer accessible as of October 2023 - and for pages that existed specifically in 2013, that figure reaches 38% (source: <a href="https://www.pewresearch.org/data-labs/2024/05/17/when-online-content-disappears/" target="_blank" rel="noopener">pewresearch.org</a>). The problem grows over time, it doesn't fix itself - and on most business websites, it simply isn't monitored at all.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>What link rot actually is</h2>
+    <p>There are three kinds of links that rot, and most sites suffer from all three without knowing it. The first is internal links - to a service page you took down, an old blog post whose URL you changed, a product page that no longer exists. The second is outbound links - the sources you cited in your content (a study, a statistic, an article) whose host changed the URL or removed the page. The third is inbound links - other sites that linked to you, but you've already moved that content to a different URL without redirecting it. That same Pew Research study found that 23% of news web pages and 21% of government web pages have at least one broken link - meaning this isn't a problem limited to small, neglected sites, but one that hits even the web's most established publishers.</p>
+
+    <h2>Why it hurts your SEO</h2>
+    <p>Google's own guidance is clear: when a page has moved or has a clear replacement, return a 301 to the right page. When content is gone for good and there's no replacement, return a genuine 404 or 410 - don't fake content, and don't redirect everything to the homepage (source: <a href="https://developers.google.com/search/docs/crawling-indexing/http-network-errors" target="_blank" rel="noopener">developers.google.com</a>). The common mistake is exactly the opposite: blanket-redirecting every deleted page to the homepage. <span class="hl">Google treats that as a "soft 404"</span> - a page that returns a success code (200) but in practice doesn't hold what the user or the engine was looking for - and it hurts how your real content gets indexed, not just the deleted page.</p>
+
+    <h2>Why it hurts your conversions</h2>
+    <p>A visitor who arrives from a Google result, a referral, or a link they saved earlier, and hits a "page not found," doesn't always bother searching for the content themselves. Per an analysis by agency ImpactPlus, only about 23% of visitors who hit a 404 page try again to find what they were looking for - the rest leave (source: <a href="https://impactplus.com/blog/intelligent-404-pages" target="_blank" rel="noopener">impactplus.com</a>). A lead form, a pricing guide, or a service page that falls behind a broken link is an opportunity closing without you ever knowing about it - which is completely different from a visitor who leaves because they simply weren't interested.</p>
+
+    <h2>Why it hurts your AI citations too</h2>
+    <p>Bots like GPTBot, ClaudeBot, and PerplexityBot don't work from a memory of your site - they reach the page live, the same way a human visitor does. <span class="hl">If the page returns a 404, there's nothing to cite</span> - no matter how good the content there used to be. This hits older pages especially hard: ones with solid content that earned links and authority over time, but got moved or deleted without a redirect. And once the page is live and working, remember the citation doesn't stop there: a study by Kevin Indig on ChatGPT citations found that 44.2% of citations come from the first 30% of a document (source: <a href="https://searchengineland.com/chatgpt-citations-content-study-469483" target="_blank" rel="noopener">searchengineland.com</a>) - so a page you just fixed still needs its direct answer near the top, not just technical availability.</p>
+
+    <h2>How to catch broken links before your customers do</h2>
+    <ul>
+      <li>Google Search Console's Pages report, under Not Found (404), shows which URLs on your site are actually returning errors.</li>
+      <li>A periodic crawl with a tool like Screaming Frog checks both internal and outbound links - not just what Google has already reported.</li>
+      <li>Outbound links to sources you cited (studies, articles, data) need a recheck every few months - the site you cited can also change its URL or go down.</li>
+      <li>Before deleting or changing the URL of an existing page, check who links to it internally - don't just look at the content on its own.</li>
+    </ul>
+
+    <h2>What to do once you find a broken link</h2>
+    <p>When there's an equivalent page - a newer version of the service, an updated post - set up a <span class="hl">301 redirect to the closest equivalent page</span>, not the homepage. When the content is genuinely gone with no replacement, leave it a 404 (or 410 if it's permanent) with a custom page that offers a real way back in - search, categories, a link to the homepage - not just a "page not found" sentence. And for outbound links that broke: either update to the source's new URL if it exists, swap in another reliable source, or remove the link and keep the fact without one - but never leave a dead link sitting in content you want cited.</p>
+
+    <div class="article-related">
+      <h2>Related Articles</h2>
+      <ul>
+      <li><a href="website-redesign-seo-migration-checklist.html">A New Site Without Losing Your Google Ranking - The 301 Redirect Map</a></li>
+      <li><a href="ai-crawlers-robots-txt-guide.html">AI Crawlers on Your Website - GPTBot, ClaudeBot, and PerplexityBot</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>Want a website Google and ChatGPT can both rely on?</h2>
+      <p>We build and maintain custom-coded websites that don't quietly break - with monitoring, proper redirects, and content that stays reachable over time.</p>
+      <a href="/prowebs/en/#lead-form" class="btn btn--pink">
+        <span class="btn__txt">Get started</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="ltr" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">Coffee and a cookie before we start?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">We use cookies to improve your experience, remember preferences, and understand what's working. Nothing sneaky - just to make the site better.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">Sure, go for it</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">Just coffee, thanks</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>
