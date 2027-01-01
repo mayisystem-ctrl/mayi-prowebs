@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Web Vitals: Lab Data vs. Field Data - A Green Score Guarantees Nothing | May I</title>
+<meta name="description" content="A green PageSpeed Insights score but a red Core Web Vitals report in Search Console? The real difference between lab data and field data, and why a low-traffic site sometimes has no field data at all.">
+<link rel="canonical" href="https://mayi.dev/prowebs/en/blog/core-web-vitals-lab-vs-field-data">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/core-web-vitals-lab-vs-field-data">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/core-web-vitals-lab-vs-field-data">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/core-web-vitals-lab-vs-field-data">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Core Web Vitals: Lab Data vs. Field Data - Why a Green PageSpeed Score Guarantees Nothing, and Why a Small Site Sometimes Has No Data At All in Search Console",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs/en" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/en/blog/core-web-vitals-lab-vs-field-data"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What's the difference between Lab Data and Field Data in Core Web Vitals?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Lab data (as in PageSpeed Insights and Lighthouse) comes from a single controlled test run on a fixed device, network, and location. Field data (based on the Chrome UX Report) is collected from real visits by real users on your site, over a rolling 28-day window, and reported as the 75th percentile across all visits - not an average, and not a single run." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does PageSpeed Insights show a good score while Search Console shows 'Needs improvement'?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because they measure two different things. PageSpeed's Performance score comes from a single lab test that doesn't include real network traffic, varied device types, repeat visits, or browser optimizations like bfcache. Search Console shows field data from CrUX, which reflects what real users actually experience - and that's also what Google uses for ranking, not the lab score." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a small business site sometimes have no field data at all in Search Console?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Google doesn't publish the exact threshold, but CrUX only includes pages and domains that are 'sufficiently popular' in traffic to produce a reliable statistical sample. A low-traffic site simply doesn't clear that bar, so Search Console shows a 'Not enough usage data' message - even if the site is perfectly fast. The practical fix is adding your own real-user monitoring (RUM), for example with Google's own web-vitals library reporting into GA4." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← All Articles</a>
+    <div class="article__meta">Technical SEO <span>· Dec 30, 2026 · May I</span></div>
+    <h1>Core Web Vitals: Lab Data vs. Field Data - Why a Green PageSpeed Score Guarantees Nothing, and Why a Small Site Sometimes Has No Data At All in Search Console</h1>
+    <p class="lead">Short answer: PageSpeed Insights runs a lab test - a single synthetic simulation on one device, one network, and one geographic location, via Lighthouse. The Core Web Vitals report in Search Console is based on real field data from the Chrome UX Report (CrUX) - actual visits by real users, over a rolling 28-day window, reported as the <span class="hl">75th percentile</span>, not an average. The two tools can show completely different results for the exact same page - and Google ranks using field data, not the lab score. And if your site has low traffic, you may have no field data at all.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>Lab data and field data measure two different things</h2>
+    <p>The Performance score shown in PageSpeed Insights comes from Lighthouse: a synthetic, one-time test on a single device, a single simulated network profile, and a single geographic location - usually a Google data center. Field data, by contrast, comes from the Chrome UX Report (CrUX): real visits by real Chrome users who opted in to share usage statistics, across the full real-world diversity of devices, networks, and regions. Per Google's own documentation, field data also captures factors a lab test simply can't simulate - like browser optimizations (bfcache) and repeat visits from the same user, both of which can meaningfully improve real-world LCP compared to a single lab run (source: <a href="https://web.dev/articles/lab-and-field-data-differences" target="_blank" rel="noopener">web.dev</a>).</p>
+
+    <h2>The 75th percentile, not an average - and a 28-day window</h2>
+    <p>Field data isn't reported as a single number representing "your site" - it's reported as the 75th percentile across all collected visits. That means the metric has to be good for 75% of visitors to count as "good," not just on average. On top of that, the data is always a rolling 28-day window - what you see today is an accumulation of the past month's visits, not a snapshot of this moment. Google also doesn't publish the exact traffic threshold a page or domain needs to clear to even enter the sample - only that it's set to ensure a statistically reliable sample (source: <a href="https://developer.chrome.com/docs/crux/methodology" target="_blank" rel="noopener">developer.chrome.com</a>).</p>
+
+    <h2>When Search Console shows you no data at all</h2>
+    <p>This is exactly where a lot of small business sites get stuck: if a site doesn't clear that traffic threshold, Search Console simply won't show field data at all, even if the site is genuinely fast. That's not a glitch - it's a direct result of CrUX being built on a statistical sample, and a page with too few visits can't produce a reliable one. In that case, the PageSpeed lab score is the only tool available - but it's worth remembering it still doesn't necessarily reflect what your real users experience.</p>
+
+    <h2>Even with field data, most sites still don't pass</h2>
+    <p>Even for sites with enough traffic to appear in CrUX, passing isn't guaranteed. Per Google's own official CrUX release data, only about 55.7% of measured origins passed all three Core Web Vitals (LCP, INP, and CLS) together in their field data - meaning nearly half of all sites fail in practice with real users, even when their lab score looks great (source: <a href="https://developer.chrome.com/docs/crux/release-notes" target="_blank" rel="noopener">developer.chrome.com</a>).</p>
+
+    <h2>What to actually do about it</h2>
+    <ul>
+      <li>Don't react to a single dip in your PageSpeed score - run the test a few times and check the trend in your field data over a few weeks, not one run.</li>
+      <li>If Search Console shows "Not enough usage data," add your own real-user monitoring (RUM) - for example with Google's own web-vitals library, which sends the metrics as custom events into GA4.</li>
+      <li><span class="hl">Treat the lab score as a diagnostic tool only</span> - what to fix in code - and field data as the real result: whether it actually worked for real users.</li>
+    </ul>
+
+    <h2>This is only half the picture</h2>
+    <p>Good technical performance is necessary, not sufficient. A page that loads fast but buries its direct answer deep in the content still loses to a competitor who opens with a clear answer. A study by Kevin Indig on ChatGPT citations found that 44.2% of citations come from the first 30% of a document (source: <a href="https://searchengineland.com/chatgpt-citations-content-study-469483" target="_blank" rel="noopener">searchengineland.com</a>). Technical performance opens the door; the right content structure is what makes someone - a person or an AI engine - stay and cite you.</p>
+
+    <div class="article-related">
+      <h2>Related Articles</h2>
+      <ul>
+      <li><a href="site-speed-core-web-vitals.html">Site Speed & Core Web Vitals</a></li>
+      <li><a href="inp-interaction-speed-core-web-vitals.html">INP - The Click-Responsiveness Metric</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>Not sure if your site is actually fast?</h2>
+      <p>We check real-world performance - not just a lab score - and build websites and landing pages that hold up in field data, not just a one-time test.</p>
+      <a href="/prowebs/en/#lead-form" class="btn btn--pink">
+        <span class="btn__txt">Get started</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="ltr" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">Coffee and a cookie before we start?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">We use cookies to improve your experience, remember preferences, and understand what's working. Nothing sneaky - just to make the site better.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">Sure, go for it</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">Just coffee, thanks</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>
