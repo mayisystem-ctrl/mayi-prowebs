@@ -26,6 +26,16 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://mayi.dev/prowebs/blog/core-web-vitals-lab-vs-field-data</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mayi.dev/prowebs/en/blog/core-web-vitals-lab-vs-field-data</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mayi.dev/prowebs/blog/broken-links-link-rot-seo-ai-citations</loc>
     <lastmod>2026-12-28</lastmod>
     <priority>0.6</priority>
