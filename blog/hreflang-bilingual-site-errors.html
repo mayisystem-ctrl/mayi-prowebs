@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תגי hreflang באתר דו-לשוני - השגיאה שמבטלת את כל התג | May I</title>
+<meta name="description" content="תג hreflang בלי 'תג חוזר' מהעמוד המקביל נפסל על ידי גוגל במלואו. אילו שגיאות חוזרות על עצמן באתרים דו-לשוניים, ואיך בודקים ומתקנים אותן נכון.">
+<link rel="canonical" href="https://mayi.dev/prowebs/blog/hreflang-bilingual-site-errors">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/hreflang-bilingual-site-errors">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/hreflang-bilingual-site-errors">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/hreflang-bilingual-site-errors">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "תגי hreflang באתר דו-לשוני - השגיאה שמבטלת את כל התג, ולמה רוב האתרים הדו-לשוניים טועים בה",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/blog/hreflang-bilingual-site-errors"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "מה זה 'תג חוזר' ב-hreflang ולמה הוא קריטי?",
+      "acceptedAnswer": { "@type": "Answer", "text": "תג חוזר אומר שאם העמוד העברי מכריז hreflang=\"en\" לעמוד האנגלי, העמוד האנגלי חייב להכריז בחזרה hreflang=\"he\" לעמוד העברי. גוגל דורשת את שני הכיוונים כדי לקבל את הזוג כתקף - אם אחד מהם חסר, היא מתעלמת מכל הערכה ומתייחסת לדף כאילו אין לו hreflang בכלל." }
+    },
+    {
+      "@type": "Question",
+      "name": "חובה להוסיף תג x-default?",
+      "acceptedAnswer": { "@type": "Answer", "text": "זה לא חובה טכנית, אבל בלעדיו גוגל מנחשת לבד איזו גרסת שפה להציג לגולש שהשפה שלו לא מופיעה ברשימה - וברוב המקרים הניחוש הזה שגוי. x-default אומר לגוגל במפורש לאן לשלוח גולש כזה, בדרך כלל לגרסה האנגלית או לדף בחירת שפה." }
+    },
+    {
+      "@type": "Question",
+      "name": "איך בודקים אם יש שגיאות hreflang באתר?",
+      "acceptedAnswer": { "@type": "Answer", "text": "כלי בדיקת אתרים כמו Ahrefs, Semrush או Screaming Frog סורקים את כל התגים ומדווחים על תגים ללא תג חוזר, כתובות שגויות או חסרות. אפשר גם לבדוק ידנית: לפתוח את קוד המקור של כל עמוד, לוודא שכתובות ה-hreflang הן מוחלטות (עם https:// מלא) ולוודא שכל עמוד מצהיר גם על עצמו (self-referencing tag)." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← כל המאמרים</a>
+    <div class="article__meta">SEO טכני <span>· 1.1.2027 · May I</span></div>
+    <h1>תגי hreflang באתר דו-לשוני - השגיאה שמבטלת את כל התג, ולמה רוב האתרים הדו-לשוניים טועים בה</h1>
+    <p class="lead">התשובה הישירה: אם תג ה-hreflang בעמוד העברי מצביע על העמוד האנגלי, אבל העמוד האנגלי לא מצביע בחזרה על העברי, גוגל פוסלת את כל הזוג ומתעלמת ממנו לגמרי - כאילו לא הוספתם hreflang בכלל. זו לא תקלה נדירה: מחקר של Ahrefs שסרק 374,756 דומיינים עם hreflang מצא ש-67% מהם כוללים לפחות שגיאה אחת, ומחקר נפרד של Semrush על 20,000 אתרים רב-לשוניים מצא ש-75% מהם טועים בה לפחות פעם אחת. לאתר דו-לשוני עברית-אנגלית הסיכון גבוה עוד יותר, כי כיוון RTL/LTR מוסיף שכבת מורכבות נוספת מעל התג עצמו.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>מה hreflang בכלל אומר לגוגל</h2>
+    <p>תג hreflang הוא הוראה בקוד הדף (ב-head, בקובץ ה-sitemap, או בכותרת HTTP) שאומרת לגוגל: "קיימת גרסה של העמוד הזה בשפה אחרת, וזו הכתובת שלה". המטרה היא למנוע מגוגל להציג לגולש ישראלי את הגרסה האנגלית של העמוד, ולהפך - ולמנוע תוכן כפול שמתחרה בעצמו על אותן מילות מפתח. הבעיה היא שהתג לא "עובד חצי" - או שהוא תקין לגמרי ומתפרש, או שגוגל מתעלמת ממנו כליל.</p>
+
+    <h2>השגיאה שמבטלת הכל - <span class="hl">תג חוזר</span> חסר</h2>
+    <p>הכלל הבסיסי: כל זוג עמודים צריך "להצהיר" זה על זה בשני הכיוונים. אם blog/topic.html מכריז hreflang="en" לכתובת en/blog/topic.html, אז en/blog/topic.html חייב להכריז בחזרה hreflang="he" לכתובת blog/topic.html. גוגל דורשת את שני הכיוונים כדי לאשר את הזוג. כשאחד מהם חסר - לרוב כי מישהו הוסיף עמוד חדש רק בשפה אחת, או שכתובת השתנתה אחרי רידיזיין בלי לעדכן את כל הקבצים המקושרים אליה - גוגל לא "מתקנת חצי", היא פוסלת את כל ההכרזה ומתייחסת לעמוד כאילו אין לו hreflang בכלל. זו הסיבה שלפי אותו מחקר של Ahrefs, 16.9% מהדומיינים שנבדקו כוללים תגי hreflang שמצביעים על כתובות שעברו הפניה (redirect) או שבורות לגמרי - מה שפוסל אותן מאותה סיבה בדיוק (מקור: <a href="https://ahrefs.com/blog/hreflang-study" target="_blank" rel="noopener">ahrefs.com</a>).</p>
+
+    <h2>x-default: לאן שולחים גולש שאף שפה לא מתאימה לו</h2>
+    <p>תג נוסף שרוב האתרים הדו-לשוניים פשוט לא מוסיפים הוא <span class="hl">x-default</span> - ההוראה שאומרת לגוגל לאן לשלוח גולש שהגדרות השפה שלו לא תואמות אף אחת מהגרסאות הקיימות (למשל דובר צרפתית שנוחת על אתר עברית-אנגלית). בלעדיו, גוגל מנחשת בעצמה, ולרוב הניחוש לא עקבי. לפי אותו מחקר של Ahrefs, ל-56.3% מהדומיינים עם hreflang חסרה בדיוק ההכרזה הזו - הסיבה הבודדת הנפוצה ביותר לשגיאה בכל המדגם (מקור: <a href="https://ahrefs.com/blog/hreflang-study" target="_blank" rel="noopener">ahrefs.com</a>).</p>
+
+    <h2>שגיאות נוספות שחוזרות על עצמן</h2>
+    <ul>
+      <li><strong>הוראות סותרות:</strong> מחקר של Search Engine Land שבדק 18,786 אתרים רב-לשוניים (באמצעות NerdyData) מצא ש-31% מהם מכילים תגי hreflang סותרים - שני עמודים שונים שמצהירים בו-זמנית שהם "הגרסה העברית" של אותו תוכן (מקור: <a href="https://searchengineland.com/study-31-of-international-websites-contain-hreflang-errors-395161" target="_blank" rel="noopener">searchengineland.com</a>).</li>
+      <li><strong>חסרת תג עצמי (self-referencing):</strong> כל עמוד צריך להכריז hreflang גם על עצמו, לא רק על הגרסה המקבילה - פרט שנשכח לעיתים קרובות.</li>
+      <li><strong>כתובות יחסיות במקום מוחלטות:</strong> תג שמפנה ל-"/en/blog/topic.html" במקום לכתובת המלאה עם https:// יכול להתפרש שגוי כתלות באיך גוגל סורקת את הדומיין.</li>
+      <li><strong>אי-התאמה לתג ה-canonical:</strong> כשה-canonical של עמוד מצביע על כתובת אחת וה-hreflang על אחרת, גוגל מקבלת סימנים סותרים ומתעלמת מהחלשים מביניהם.</li>
+    </ul>
+    <p>לפי Semrush, מבין 20,000 האתרים הרב-לשוניים שנבדקו, 58% הכילו שגיאת hreflang כלשהי בקוד המקור של הדף עצמו, וההכרזה החסרה הנפוצה ביותר הייתה תג ההצהרה העצמית (מקור: <a href="https://www.semrush.com/blog/the-most-common-hreflang-mistakes-infographic/" target="_blank" rel="noopener">semrush.com</a>).</p>
+
+    <h2>למה זה משנה גם למנוע AI, לא רק לגוגל</h2>
+    <p>כשה-hreflang שבור, מנוע חיפוש - וגם מנוע AI שסורק את האתר - עלול להחליט שהגרסה העברית היא "הגרסה הראשית" היחידה, ולהציג אותה גם למי ששואל באנגלית, או ההפך. זה פוגע בדיוק בנקודה הקריטית ביותר לציטוט: מחקר שפורסם ב-Search Engine Land מצא ש-44.2% מהציטוטים של ChatGPT מגיעים מה-30% הראשונים של המסמך (מקור: <a href="https://searchengineland.com/chatgpt-citations-content-study-469483" target="_blank" rel="noopener">searchengineland.com</a>) - כלומר אם מנוע ה-AI בכלל הגיע לגרסת השפה הלא נכונה, התשובה הישירה שבפתיחת המאמר נקראת ונלקחת ממקור שגוי, או שלא נלקחת בכלל כי המנוע מוותר ועובר הלאה.</p>
+
+    <h2>איך בודקים ומתקנים</h2>
+    <ol>
+      <li>ודאו שכל זוג עמודים מצהיר בשני הכיוונים - לא רק עברית מצביעה על אנגלית, גם אנגלית מצביעה בחזרה על עברית.</li>
+      <li>הוסיפו hreflang="x-default" שמצביע על הגרסה שתרצו שתוצג כברירת מחדל.</li>
+      <li>הוסיפו לכל עמוד גם הכרזה עצמית (self-referencing) על עצמו.</li>
+      <li>השתמשו בכתובות מוחלטות בלבד - עם https:// מלא, לא נתיב יחסי.</li>
+      <li>ודאו שה-canonical וה-hreflang של כל עמוד מסכימים זה עם זה ולא סותרים.</li>
+      <li>אחרי כל רידיזיין או שינוי מבנה כתובות, סרקו את כל התגים מחדש - כתובת שעברה הפניה שוברת את הזוג כולו.</li>
+    </ol>
+    <p>כלי סריקה כמו Ahrefs, Semrush או Screaming Frog מאתרים את רוב השגיאות האלה אוטומטית. בכל האתרים שאנחנו בונים ב-May I - כולל הבלוג הזה עצמו - כל עמוד עברי וכל עמוד אנגלי מקבילים זה לזה מקבלים את שני התגים בו-זמנית כבר בזמן הפרסום, בדיוק כדי שלא יישכח ידנית בהמשך.</p>
+
+    <div class="article-related">
+      <h2>מאמרים קשורים</h2>
+      <ul>
+      <li><a href="bilingual-website-rtl-ltr-pitfalls.html">בניית אתר דו-לשוני עברית-אנגלית - המלכודות הטכניות של RTL/LTR</a></li>
+      <li><a href="mobile-first-indexing-bilingual-sites.html">אינדקס מבוסס מובייל - מה זה אומר לאתר דו-לשוני</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>אתר דו-לשוני שבאמת נבנה נכון?</h2>
+      <p>אנחנו בונים אתרים דו-לשוניים בקוד מותאם אישית, עם hreflang, canonical ו-RTL/LTR שמסתדרים מהיום הראשון - לא מתוקנים בדיעבד אחרי שהתנועה כבר נפגעה.</p>
+      <a href="../#lead-form" class="btn btn--pink">
+        <span class="btn__txt">מתחילים מכאן</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="rtl" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">קפה ועוגייה לפני שנתחיל?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">אנחנו משתמשים בעוגיות כדי לשפר את החוויה, לזכור העדפות ולהבין מה עובד. בלי קטנוניות - רק כדי שהאתר יהיה טוב יותר.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">יאללה, מגיע לכם</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">רק קפה, תודה</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>
