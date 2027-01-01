@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hreflang Tags on a Bilingual Website - The Error That Cancels Out the Whole Tag | May I</title>
+<meta name="description" content="An hreflang tag without a 'return tag' from the matching page is voided entirely by Google. The recurring hreflang errors on bilingual sites, and how to audit and fix them.">
+<link rel="canonical" href="https://mayi.dev/prowebs/en/blog/hreflang-bilingual-site-errors">
+<link rel="alternate" hreflang="he" href="https://mayi.dev/prowebs/blog/hreflang-bilingual-site-errors">
+<link rel="alternate" hreflang="en" href="https://mayi.dev/prowebs/en/blog/hreflang-bilingual-site-errors">
+<link rel="alternate" hreflang="x-default" href="https://mayi.dev/prowebs/blog/hreflang-bilingual-site-errors">
+<link rel="stylesheet" href="../../blog/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Hreflang Tags on a Bilingual Website - The Error That Cancels Out the Whole Tag, and Why Most Bilingual Sites Get It Wrong",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Organization", "name": "May I" },
+  "publisher": { "@type": "Organization", "name": "May I", "url": "https://mayi.dev/prowebs/en" },
+  "mainEntityOfPage": "https://mayi.dev/prowebs/en/blog/hreflang-bilingual-site-errors"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What's a 'return tag' in hreflang, and why is it critical?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A return tag means that if the Hebrew page declares hreflang=\"en\" pointing to the English page, the English page must declare hreflang=\"he\" back to the Hebrew page. Google requires both directions to accept the pair as valid - if either one is missing, it ignores the whole annotation and treats the page as if it had no hreflang at all." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is an x-default tag required?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It's not technically mandatory, but without it Google has to guess which language version to show a visitor whose language isn't in the list - and that guess is often wrong. x-default explicitly tells Google where to send that visitor, usually the English version or a language-selection page." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check for hreflang errors on a website?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Crawling tools like Ahrefs, Semrush, or Screaming Frog scan every tag and flag ones missing a return tag, with broken or incorrect URLs. You can also check manually: open the page source of each page, confirm hreflang URLs are absolute (full https://), and confirm every page also declares itself (a self-referencing tag)." }
+    }
+  ]
+}
+</script>
+  <!-- Consent Mode + GA4 + Meta Pixel -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      analytics_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.mayiConsent = localStorage.getItem('mayi-cookie-consent');
+    function mayiInitPixel() {
+      if (window.fbq) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+      (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '889744503990112');
+      fbq('track', 'PageView');
+    }
+    if (window.mayiConsent === 'accept') {
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        analytics_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+      mayiInitPixel();
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-P16WTQRPNL');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P16WTQRPNL"></script>
+</head>
+<body>
+<main class="container">
+  <article class="article">
+    <a class="blog-header__back" href="index.html">← All Articles</a>
+    <div class="article__meta">Technical SEO <span>· Jan 1, 2027 · May I</span></div>
+    <h1>Hreflang Tags on a Bilingual Website - The Error That Cancels Out the Whole Tag, and Why Most Bilingual Sites Get It Wrong</h1>
+    <p class="lead">Short answer: if the Hebrew page's hreflang tag points to the English page, but the English page doesn't point back to the Hebrew one, Google voids the entire pair and ignores it completely - as if you never added hreflang at all. This isn't a rare glitch: an Ahrefs study that crawled 374,756 domains using hreflang found that 67% of them contain at least one error, and a separate Semrush study of 20,000 multilingual websites found 75% make at least one mistake. For a Hebrew-English bilingual site, the risk is even higher, because RTL/LTR direction adds a whole extra layer of complexity on top of the tag itself.</p>
+  </article>
+
+  <div class="article-body">
+    <h2>What hreflang actually tells Google</h2>
+    <p>An hreflang tag is an instruction in the page's code (in the head, in the sitemap, or in an HTTP header) that tells Google: "a version of this page exists in another language, and here's its URL." The point is to stop Google from showing an Israeli visitor the English version of a page, and vice versa - and to avoid duplicate content that competes with itself for the same keywords. The catch is the tag doesn't "half-work" - it's either fully valid and interpreted, or Google ignores it entirely.</p>
+
+    <h2>The error that cancels everything out - a missing <span class="hl">return tag</span></h2>
+    <p>The basic rule: every pair of pages has to "declare" each other in both directions. If blog/topic.html declares hreflang="en" pointing to en/blog/topic.html, then en/blog/topic.html must declare hreflang="he" pointing back to blog/topic.html. Google requires both directions to confirm the pair. When one is missing - usually because someone added a new page in only one language, or a URL changed after a redesign without updating every file linking to it - Google doesn't "half-fix" it; it voids the entire declaration and treats the page as if it had no hreflang at all. That's why, per the same Ahrefs study, 16.9% of the domains examined had hreflang tags pointing to URLs that redirect or are flat-out broken - voided for the exact same reason (source: <a href="https://ahrefs.com/blog/hreflang-study" target="_blank" rel="noopener">ahrefs.com</a>).</p>
+
+    <h2>x-default: where to send a visitor no language fits</h2>
+    <p>Another tag most bilingual sites simply skip is <span class="hl">x-default</span> - the instruction that tells Google where to send a visitor whose language settings don't match any existing version (say, a French speaker landing on a Hebrew-English site). Without it, Google guesses on its own, and the guess is often inconsistent. Per the same Ahrefs study, 56.3% of domains using hreflang are missing exactly this declaration - the single most common cause of error across the entire sample (source: <a href="https://ahrefs.com/blog/hreflang-study" target="_blank" rel="noopener">ahrefs.com</a>).</p>
+
+    <h2>Other recurring errors</h2>
+    <ul>
+      <li><strong>Conflicting directives:</strong> a Search Engine Land study of 18,786 multilingual sites (via NerdyData) found 31% contain conflicting hreflang tags - two different pages simultaneously claiming to be "the Hebrew version" of the same content (source: <a href="https://searchengineland.com/study-31-of-international-websites-contain-hreflang-errors-395161" target="_blank" rel="noopener">searchengineland.com</a>).</li>
+      <li><strong>Missing self-referencing tag:</strong> every page needs to declare hreflang on itself too, not just on the matching version - a detail that's easy to forget.</li>
+      <li><strong>Relative URLs instead of absolute:</strong> a tag pointing to "/en/blog/topic.html" instead of the full https:// URL can be misread depending on how Google crawls the domain.</li>
+      <li><strong>Mismatch with the canonical tag:</strong> when a page's canonical points to one URL and its hreflang to another, Google gets conflicting signals and drops the weaker one.</li>
+    </ul>
+    <p>Per Semrush, of the 20,000 multilingual sites it checked, 58% had some hreflang error in the page's own source code, and the most common missing declaration was the self-referencing tag (source: <a href="https://www.semrush.com/blog/the-most-common-hreflang-mistakes-infographic/" target="_blank" rel="noopener">semrush.com</a>).</p>
+
+    <h2>Why it matters for AI engines too, not just Google</h2>
+    <p>When hreflang is broken, a search engine - and an AI engine crawling the site too - can decide the Hebrew version is the only "primary" one, and surface it even to someone asking in English, or the reverse. That hits exactly the point that matters most for citation: a study published on Search Engine Land found that 44.2% of ChatGPT's citations come from the first 30% of a document (source: <a href="https://searchengineland.com/chatgpt-citations-content-study-469483" target="_blank" rel="noopener">searchengineland.com</a>) - meaning that if the AI engine reaches the wrong-language version at all, the direct answer sitting in the article's opening is read from the wrong source, or never picked up because the engine gives up and moves on.</p>
+
+    <h2>How to audit and fix it</h2>
+    <ol>
+      <li>Confirm every page pair declares both directions - not just Hebrew pointing to English, but English pointing back to Hebrew too.</li>
+      <li>Add hreflang="x-default" pointing to whichever version you want shown by default.</li>
+      <li>Add a self-referencing tag to every page, pointing to itself.</li>
+      <li>Use absolute URLs only - full https://, never a relative path.</li>
+      <li>Make sure each page's canonical and hreflang agree with each other rather than conflict.</li>
+      <li>After any redesign or URL restructuring, re-crawl every tag - one redirected URL breaks the entire pair.</li>
+    </ol>
+    <p>Crawling tools like Ahrefs, Semrush, or Screaming Frog catch most of these automatically. On every site we build at May I - this blog included - every Hebrew page and its English counterpart get both tags added at publish time, specifically so nothing gets forgotten manually down the line.</p>
+
+    <div class="article-related">
+      <h2>Related Articles</h2>
+      <ul>
+      <li><a href="bilingual-website-rtl-ltr-pitfalls.html">Building a Bilingual Hebrew-English Website - The RTL/LTR Technical Pitfalls</a></li>
+      <li><a href="mobile-first-indexing-bilingual-sites.html">Mobile-First Indexing - What It Means for a Bilingual Site</a></li>
+      </ul>
+    </div>
+
+    <div class="article-cta">
+      <h2>Want a bilingual site actually built right?</h2>
+      <p>We build custom-coded bilingual websites with hreflang, canonical tags, and RTL/LTR that work correctly from day one - not patched up after the traffic's already been hurt.</p>
+      <a href="/prowebs/en/#lead-form" class="btn btn--pink">
+        <span class="btn__txt">Get started</span>
+        <span class="btn__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<!-- cookie consent -->
+<div class="cookie" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-text" dir="ltr" hidden>
+  <div class="cookie__head">
+    <span class="cookie__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9.7-8.97 3.5 3.5 0 0 0 4.1 4.1A3.5 3.5 0 0 0 21 12z"/>
+        <circle cx="9" cy="9" r=".6" fill="currentColor"/>
+        <circle cx="14" cy="14" r=".6" fill="currentColor"/>
+        <circle cx="9" cy="15" r=".6" fill="currentColor"/>
+        <circle cx="12.5" cy="10.5" r=".6" fill="currentColor"/>
+      </svg>
+    </span>
+    <h2 class="cookie__title" id="cookie-title">Coffee and a cookie before we start?</h2>
+  </div>
+  <p class="cookie__text" id="cookie-text">We use cookies to improve your experience, remember preferences, and understand what's working. Nothing sneaky - just to make the site better.</p>
+  <div class="cookie__actions">
+    <button class="cookie__btn cookie__btn--accept" type="button" data-cookie="accept">Sure, go for it</button>
+    <button class="cookie__btn cookie__btn--decline" type="button" data-cookie="decline">Just coffee, thanks</button>
+  </div>
+</div>
+<script>
+  (() => {
+    const KEY = 'mayi-cookie-consent';
+    const box = document.getElementById('cookie-consent');
+    if (!box || localStorage.getItem(KEY)) return;
+    const show = () => { box.hidden = false; requestAnimationFrame(() => box.classList.add('show')); };
+    const waitForLoad = setInterval(() => {
+      if (!document.body.classList.contains('loading')) { clearInterval(waitForLoad); setTimeout(show, 800); }
+    }, 300);
+    const failsafe = setTimeout(() => { clearInterval(waitForLoad); if (box.hidden) show(); }, 8000);
+    box.addEventListener('click', (e) => {
+      const choice = e.target.closest('[data-cookie]')?.dataset.cookie;
+      if (!choice) return;
+      clearInterval(waitForLoad);
+      clearTimeout(failsafe);
+      localStorage.setItem(KEY, choice);
+      if (choice === 'accept') {
+        if (window.gtag) gtag('consent', 'update', {
+          ad_storage: 'granted', analytics_storage: 'granted',
+          ad_user_data: 'granted', ad_personalization: 'granted'
+        });
+        if (window.mayiInitPixel) mayiInitPixel();
+      }
+      box.classList.remove('show');
+      setTimeout(() => { box.hidden = true; }, 500);
+    });
+  })();
+</script>
+</body>
+</html>
